@@ -150,6 +150,8 @@ table.hours tr.night { opacity: .45; }
 .tide.pm { border-top: 3px solid #2fa3ff; }
 .tide.bm { border-top: 3px solid #5b6f82; }
 .tide small { color: #ffd23f; }
+.wx { white-space: nowrap; }
+.wx-small { color: var(--muted); white-space: nowrap; }
 
 #map { position: absolute; inset: 0; }
 main.map-mode { padding: 0; position: relative; overflow: hidden; margin-bottom: calc(62px + env(safe-area-inset-bottom)); }

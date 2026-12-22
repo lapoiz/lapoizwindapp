@@ -1,4 +1,4 @@
-const CACHE = "lapoizwind-v5";
+const CACHE = "lapoizwind-v6";
 const TILES = "lapoizwind-tiles";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "admin.js", "github.js", "config.js", "manifest.webmanifest",

@@ -77,6 +77,24 @@ function fixLink(url) {
   return m ? `https://www.windguru.cz/${m[1]}` : url;
 }
 
+// Code météo WMO (Open-Meteo) → icône et libellé.
+function weather(code, isDay = 1) {
+  if (code == null) return null;
+  const night = isDay === 0;
+  if (code === 0) return { icon: night ? "🌙" : "☀️", label: "Ciel dégagé" };
+  if (code === 1) return { icon: night ? "🌙" : "🌤️", label: "Plutôt ensoleillé" };
+  if (code === 2) return { icon: night ? "☁️" : "⛅", label: "Partiellement nuageux" };
+  if (code === 3) return { icon: "☁️", label: "Couvert" };
+  if (code === 45 || code === 48) return { icon: "🌫️", label: "Brouillard" };
+  if (code >= 51 && code <= 57) return { icon: "🌦️", label: "Bruine" };
+  if (code >= 61 && code <= 67) return { icon: "🌧️", label: code >= 65 ? "Forte pluie" : "Pluie" };
+  if (code >= 71 && code <= 77) return { icon: "🌨️", label: "Neige" };
+  if (code >= 80 && code <= 82) return { icon: "🌦️", label: "Averses" };
+  if (code === 85 || code === 86) return { icon: "🌨️", label: "Averses de neige" };
+  if (code >= 95) return { icon: "⛈️", label: "Orage" };
+  return null;
+}
+
 function stars(note) {
   if (note == null) return "";
   const full = Math.floor(note);
@@ -137,7 +155,7 @@ async function loadSpots() {
 }
 
 function forecastKey() {
-  return "v2|" + state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
+  return "v3|" + state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
 }
 
 const hasCoords = (s) => typeof s.lat === "number" && typeof s.lng === "number";
@@ -160,7 +178,7 @@ async function loadForecast(force = false) {
   $("#refreshBtn").classList.add("spin");
   try {
     const [wind, marine] = await Promise.all([
-      fetch(`https://api.open-meteo.com/v1/forecast?${common}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=sunrise,sunset&wind_speed_unit=kn`).then((r) => {
+      fetch(`https://api.open-meteo.com/v1/forecast?${common}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,weather_code,is_day&daily=sunrise,sunset,weather_code,temperature_2m_min,temperature_2m_max&wind_speed_unit=kn`).then((r) => {
         if (!r.ok) throw new Error("vent " + r.status);
         return r.json();
       }),
@@ -178,11 +196,17 @@ async function loadForecast(force = false) {
         speed: w.hourly.wind_speed_10m,
         gust: w.hourly.wind_gusts_10m,
         dir: w.hourly.wind_direction_10m,
+        temp: w.hourly.temperature_2m ?? [],
+        code: w.hourly.weather_code ?? [],
+        isDay: w.hourly.is_day ?? [],
         msl: m?.hourly?.sea_level_height_msl ?? [],
         wave: m?.hourly?.wave_height ?? [],
         wavePeriod: m?.hourly?.wave_period ?? [],
         sst: m?.hourly?.sea_surface_temperature ?? [],
-        days: w.daily.time.map((d, j) => ({ date: d, sunrise: w.daily.sunrise[j], sunset: w.daily.sunset[j] })),
+        days: w.daily.time.map((d, j) => ({
+          date: d, sunrise: w.daily.sunrise[j], sunset: w.daily.sunset[j],
+          code: w.daily.weather_code?.[j], tmin: w.daily.temperature_2m_min?.[j], tmax: w.daily.temperature_2m_max?.[j],
+        })),
       };
     });
     state.forecast = data;
@@ -380,8 +404,11 @@ function spotCard({ spot, sum, dist }) {
   const fav = state.favorites.has(spot.id);
   const info = [spot.region, stars(spot.rating), dist != null ? `${Math.round(dist)} km` : spot.timeMin ? `${fmtDuration(spot.timeMin)} de Paris` : ""]
     .filter(Boolean).join(" · ");
+  const dayInfo = state.forecast?.[spot.id]?.days.find((d) => d.date === state.day);
+  const wx = weather(dayInfo?.code);
+  const wxHtml = wx ? `<span class="wx" title="${wx.label}">${wx.icon} ${Math.round(dayInfo.tmin)}°/${Math.round(dayInfo.tmax)}°</span>` : "";
   const details = sum.level === "none" ? "" :
-    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span title="Vent moyen en journée">💨 min ${Math.round(sum.minSpeed)} · max ${Math.round(sum.maxSpeed)} nds</span>`;
+    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span title="Vent moyen en journée">💨 min ${Math.round(sum.minSpeed)} · max ${Math.round(sum.maxSpeed)} nds</span>${wxHtml}`;
   return `<a class="spot lvl-${sum.level}" href="#/spot/${encodeURIComponent(spot.id)}">
     <div class="spot-head">
       <h2>${esc(spot.name)}</h2>
@@ -534,7 +561,7 @@ const fmtTime = (d) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: 
 function dayChart(spot, f, date, extremes) {
   const base = f.time.findIndex((t) => t.startsWith(date));
   if (base < 0) return "";
-  const H0 = 6, H1 = 22, W = 340, padL = 26, padR = 8, top = 8, windH = 110, gap = 14, tideH = spot.links?.tide ? 42 : 0;
+  const H0 = 6, H1 = 22, W = 340, padL = 26, padR = 8, top = 30, windH = 110, gap = 14, tideH = spot.links?.tide ? 42 : 0;
   const Hsvg = top + windH + 18 + (tideH ? gap + tideH + 10 : 0);
   const x = (h) => padL + ((h - H0) / (H1 - H0)) * (W - padL - padR);
   const hrs = [];
@@ -571,6 +598,9 @@ function dayChart(spot, f, date, extremes) {
     <path d="${path("speed")}" fill="none" stroke="#fff" stroke-width="2.2"/>`;
   for (let h = H0; h <= H1; h += 2) {
     svg += `<text x="${x(h)}" y="${top + windH + 12}" text-anchor="middle" font-size="8" fill="#9db6cc">${h}h</text>`;
+    const wx = weather(f.code?.[base + h], f.isDay?.[base + h]);
+    if (wx) svg += `<text x="${x(h)}" y="12" text-anchor="middle" font-size="11"><title>${wx.label}</title>${wx.icon}</text>`;
+    if (f.temp?.[base + h] != null) svg += `<text x="${x(h)}" y="24" text-anchor="middle" font-size="8" fill="#eaf3fb">${Math.round(f.temp[base + h])}°</text>`;
   }
 
   if (tideH) {
@@ -633,8 +663,9 @@ function renderDetail(id) {
       if (!current && (state.day !== localDateStr() ? hour >= 13 : hour >= nowHour)) current = h;
       const night = hour < sunrise || hour > sunset;
       const wv = f.wave?.[i];
+      const wxh = weather(f.code?.[i], f.isDay?.[i]);
       rows += `<tr class="${night ? "night" : ""}">
-        <td>${hour}h</td>
+        <td>${hour}h${wxh || f.temp?.[i] != null ? `<br><small class="wx-small" title="${wxh?.label || ""}">${wxh?.icon || ""} ${f.temp?.[i] != null ? Math.round(f.temp[i]) + "°" : ""}</small>` : ""}</td>
         <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small></td>
         <td><span class="cell ${h.dirLevel}">${arrow(h.dir)} ${DIR_LABELS[h.sector]}</span></td>
         <td><span class="cell ${h.tide}">${h.tideH != null && spot.links?.tide ? h.tideH.toFixed(1) + " m" : "—"}</span></td>
@@ -658,10 +689,13 @@ function renderDetail(id) {
         ${e.coef ? `<small>coef ≈ ${e.coef}</small>` : ""}</div>`).join("")}</div>`);
     }
     const facts = [];
+    const dInfo = f.days.find((d) => d.date === state.day);
+    const dWx = weather(dInfo?.code);
+    if (dInfo?.tmax != null) facts.push(`<div class="fact"><small>Air${dWx ? ` · ${dWx.label}` : ""}</small><b>${dWx ? dWx.icon + " " : ""}${Math.round(dInfo.tmin)}° / ${Math.round(dInfo.tmax)}°</b></div>`);
     if (sstVals.length) facts.push(`<div class="fact"><small>Température de l'eau</small><b>${Math.round(sstVals.reduce((a, b) => a + b) / sstVals.length)} °C</b></div>`);
     if (waves.length) facts.push(`<div class="fact"><small>Vagues (8h–20h)</small><b>${Math.min(...waves).toFixed(1)} – ${Math.max(...waves).toFixed(1)} m</b></div>`);
     if (facts.length) parts.push(`<div class="facts">${facts.join("")}</div>`);
-    if (parts.length) sea = `<div class="card"><h3>Marée et mer</h3>${parts.join("")}
+    if (parts.length) sea = `<div class="card"><h3>Météo, marée et mer</h3>${parts.join("")}
       ${extremes.length ? `<p class="note">Horaires et hauteurs estimés, calés sur maree.info (± 15 min, ± 0,2 m environ).</p>` : ""}</div>`;
   }
 
