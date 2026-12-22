@@ -91,11 +91,6 @@
      "comment": "Site d'info sur le spot complet."
     },
     {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&sid=cb5eec8969ab74cc2de6e4f27369a8b0&spot_id=33&vec=nnnnnnnnnonnnnnn",
-     "title": "AKIF",
-     "comment": "Site de l'AKIF sur le spot, contenant de nombreuses infos."
-    },
-    {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2210",
      "title": "FFVL",
      "comment": "Site de la FFVL, avec assez peu d'info."
@@ -181,18 +176,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2209",
-     "title": "Titre 2",
-     "comment": "Commentaire 3"
-    },
-    {
-     "url": "http://www.wimereux.biz/bigwebcam.htm",
-     "title": "Titre 4",
-     "comment": "Commentaire 4"
-    },
-    {
-     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1170-wimereux.html",
-     "title": "Titre 5",
-     "comment": "Commentaire 5"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -260,8 +245,8 @@
    "extraLinks": [
     {
      "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=7",
-     "title": "Titre 3",
-     "comment": "Commentaire 4"
+     "title": "W-IDF",
+     "comment": "Fiche du spot sur le site W-IDF."
     }
    ]
   },
@@ -329,8 +314,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/13162",
-     "title": "Titre 4",
-     "comment": "Commentaire 5"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -408,13 +393,13 @@
    "extraLinks": [
     {
      "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=6",
-     "title": "Titre 5",
-     "comment": "Commentaire 6"
+     "title": "W-IDF",
+     "comment": "Fiche du spot sur le site W-IDF."
     },
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2176",
-     "title": "Titre 7",
-     "comment": "Commentaire 7"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -482,13 +467,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2175",
-     "title": "Titre 6",
-     "comment": "Commentaire 7"
-    },
-    {
-     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1171-le-touquet.html",
-     "title": "Titre 8",
-     "comment": "Commentaire 8"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -555,14 +535,9 @@
    },
    "extraLinks": [
     {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=5&vec=nnnnnnnnnonnnnnn",
-     "title": "Titre 7",
-     "comment": "Commentaire 8"
-    },
-    {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2260",
-     "title": "Titre 9",
-     "comment": "Commentaire 9"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -629,19 +604,9 @@
    },
    "extraLinks": [
     {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=13&vec=nnnnnnnnnonnnnnn",
-     "title": "Titre 8",
-     "comment": "Commentaire 9"
-    },
-    {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2215",
-     "title": "Titre 10",
-     "comment": "Commentaire 10"
-    },
-    {
-     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1190-nord-pdc-fort-mahon.html",
-     "title": "Titre 11",
-     "comment": "Commentaire 11"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -716,11 +681,6 @@
      "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=5",
      "title": "Site de W-IDF",
      "comment": "Description plutôt orienté windsurf du spot."
-    },
-    {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=6&vec=nnnnnnnnnonnnnnn",
-     "title": "Site de l'AKIF",
-     "comment": "Description complète du site."
     },
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2163",
@@ -805,11 +765,6 @@
      "url": "http://www.cayeux-sur-mer.fr/webcam/",
      "title": "Webcam",
      "comment": "Webcam sur cayeux (proche su spot)."
-    },
-    {
-     "url": "http://forum.flysurf.com/bar/cayeux-sur-mer-spot-de-kite-t41556-10.html",
-     "title": "Spot dangereux ???",
-     "comment": "Forum sur la dangerosité supposé du spot… Ca sent le bullshit de certains locaux."
     }
    ]
   },
@@ -886,11 +841,6 @@
      "comment": "Balise de vent de la FFVL, permettant d'avoir le vent et son orientation en direct…"
     },
     {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=4&vec=nnnnnnnnnonnnnnn",
-     "title": "akif",
-     "comment": "Site de l'AKIF (Association Kitesurf île de France) sur Saint Aubin. Page complet sur le spot et les conditions de navigation"
-    },
-    {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2247",
      "title": "FFVL",
      "comment": "Page de la FFVL (Fédération Française de Voile Libre) sur le spot de Saint Aubin. Pas beaucoup d'info (dernière mise à jour 2010)."
@@ -963,13 +913,7 @@
     "waterTemp": "http://www.meteocity.com/france/plage/dieppe_p76217/",
     "tide": "http://maree.info/15"
    },
-   "extraLinks": [
-    {
-     "url": "http://new.funandkite.com/v2/forum_topic_view-id_topic-15158-titretopic-session+kite+veulette+sur+mer.html",
-     "title": "Titre 12",
-     "comment": "Commentaire 13"
-    }
-   ]
+   "extraLinks": []
   },
   {
    "id": "ant",
@@ -1039,14 +983,9 @@
    },
    "extraLinks": [
     {
-     "url": "http://kiteandfun.chez-alice.fr/lesautresspots.html",
-     "title": "Titre 13",
-     "comment": "Commentaire 14"
-    },
-    {
      "url": "http://rkite.free.fr/phpBB3/viewtopic.php?f=6&t=233",
-     "title": "Titre 15",
-     "comment": "Commentaire 15"
+     "title": "Forum RKite",
+     "comment": "Discussion sur le spot."
     }
    ]
   },
@@ -1109,13 +1048,7 @@
     "waterTemp": "http://www.meteocity.com/france/plage/le-havre_p76351/",
     "tide": "http://maree.info/17"
    },
-   "extraLinks": [
-    {
-     "url": "http://kiteandfun.chez-alice.fr/lespotsecret.html",
-     "title": "Titre 14",
-     "comment": "Commentaire 15"
-    }
-   ]
+   "extraLinks": []
   },
   {
    "id": "stad",
@@ -1186,23 +1119,8 @@
    "extraLinks": [
     {
      "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=3",
-     "title": "Titre 15",
-     "comment": "Commentaire 16"
-    },
-    {
-     "url": "http://fr.webcams.travel/webcam/1429566220",
-     "title": "Titre 17",
-     "comment": "Commentaire 17"
-    },
-    {
-     "url": "http://fr.webcams.travel/webcam/1429566200-sainte-adresse-le-havre-panoramique-hd",
-     "title": "Titre 18",
-     "comment": "Commentaire 18"
-    },
-    {
-     "url": "http://kiteandfun.chez-alice.fr/lespotduhavre.html",
-     "title": "Titre 19",
-     "comment": "Commentaire 19"
+     "title": "W-IDF",
+     "comment": "Fiche du spot sur le site W-IDF."
     }
    ]
   },
@@ -1270,13 +1188,13 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2167",
-     "title": "Titre 16",
-     "comment": "Commentaire 17"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     },
     {
      "url": "http://www.kite-family.com/ou-partir-kiter-en-train-kitesurf-spot-houlgate/",
-     "title": "Titre 18",
-     "comment": "Commentaire 18"
+     "title": "Kite Family",
+     "comment": "Venir au spot en train."
     }
    ]
   },
@@ -1349,8 +1267,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2249",
-     "title": "Titre 17",
-     "comment": "Commentaire 18"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -1415,13 +1333,7 @@
     "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
     "tide": "http://maree.info/23"
    },
-   "extraLinks": [
-    {
-     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=34&vec=nnnnnnnnnonnnnnn",
-     "title": "Titre 18",
-     "comment": "Commentaire 19"
-    }
-   ]
+   "extraLinks": []
   },
   {
    "id": "mfp",
@@ -1487,13 +1399,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2174",
-     "title": "Titre 19",
-     "comment": "Commentaire 20"
-    },
-    {
-     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1191-normandie-franceville.html",
-     "title": "Titre 21",
-     "comment": "Commentaire 21"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -1561,13 +1468,8 @@
    "extraLinks": [
     {
      "url": "https://intranet.ffvl.fr/sites_pratique/voir/2174",
-     "title": "Titre 19",
-     "comment": "Commentaire 20"
-    },
-    {
-     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1191-normandie-franceville.html",
-     "title": "Titre 21",
-     "comment": "Commentaire 21"
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -1691,9 +1593,9 @@
    },
    "extraLinks": [
     {
-     "url": "http://federation.ffvl.fr/sites_pratique/voir/2160",
-     "title": "Titre 21",
-     "comment": "Commentaire 22"
+     "url": "https://federation.ffvl.fr/sites_pratique/voir/2160",
+     "title": "FFVL",
+     "comment": "Fiche officielle du terrain de pratique."
     }
    ]
   },
@@ -1815,13 +1717,7 @@
     "merteo": "http://www.merteo.fr/?spot=1223",
     "waterTemp": "http://www.meteocity.com/france/hyeres_v83069/"
    },
-   "extraLinks": [
-    {
-     "url": "http://www.mer-vent.com/iphp/kite/spots/spot_salins.htm",
-     "title": "Titre 23",
-     "comment": "Commentaire 24"
-    }
-   ]
+   "extraLinks": []
   }
  ]
 }
