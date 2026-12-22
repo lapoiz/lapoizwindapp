@@ -1,0 +1,1827 @@
+{
+ "directions": [
+  "n",
+  "nne",
+  "ne",
+  "ene",
+  "e",
+  "ese",
+  "se",
+  "sse",
+  "s",
+  "ssw",
+  "sw",
+  "wsw",
+  "w",
+  "wnw",
+  "nw",
+  "nnw"
+ ],
+ "spots": [
+  {
+   "id": "wis",
+   "name": "Wissant",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": 3.5,
+   "lat": 50.888,
+   "lng": 1.657,
+   "z0": 4.5,
+   "shortDesc": "<p>Spot souvent venteux, avec un espace de décollage réduit en marée haute.</p>",
+   "desc": null,
+   "tideDesc": null,
+   "orientationDesc": "<p>Super en <strong>Sud-Ouest</strong> et en <strong>Nord Est</strong></p><p>Effet venturi par <strong>Sud-Ouest</strong>.</p><p>Par <strong>Nord Est</strong>, c’est le plus souvent freeride ou slalom. Le vent n’y est pas accéléré par le cap comme par sud-ouest. On bénéficie d’un petit thermique en été mais ça reste assez léger. Par <strong>Nord Est</strong>, des conditions plus light que prévues par la météo.</p>",
+   "foilDesc": "<p>Pas de probl&egrave;me particulier pour le foil, m&ecirc;me si on en voit pas &eacute;norm&eacute;ment sur ce spot.</p>\n\n<p>Il y a peu de fond (la mer est loin &agrave; mar&eacute;e basse), il faut donc bien s&#39;&eacute;carter du bord.</p>",
+   "waveDesc": "<p>Vagues pr&eacute;sentes par <strong>Sud-Ouest,&nbsp;</strong>les meilleures vagues se trouvent sur la gauche du spot (en regardant le large) en face du blockhaus.</p>\n\n<p>En <strong>Nord-Est</strong> le spot est plut&ocirc;t <strong>flat</strong>.</p>",
+   "summerDesc": "<p>Il faut partir &agrave; droite du spot (en regardant la mer) : voir carte.</p>\n\n<p>En juillet/Aout il est interdit de naviguer en face de Wissant.</p>",
+   "access": "<p>Prenez la sortie Wissant sur l’autoroute A16 entre Boulogne et Calais. Deux itinéraires sont possibles selon votre lieu de départ : A1 vers Calais ou A16 vers Boulogne. Après la sortie c’est fléché et il faut 10 minutes pour rejoindre la plage une fois sortie de l’autoroute.<br />Dès que l’on arrive en vue du remblai de la plage, il faut prendre à droite une rue réservée aux riverains pour arriver sur un parking.</p>",
+   "distKm": 280,
+   "distKmHighway": 263,
+   "timeMin": 165,
+   "toll": 20,
+   "foil": true,
+   "summerConstraint": true,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      8.0
+     ]
+    ],
+    "warn": [
+     [
+      8.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    2,
+    2,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/wissant",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=110&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/wissant/62179",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-wissant-298-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2157",
+    "waterTemp": "http://www.meteocity.com/france/plage/wissant_p62899/",
+    "tide": "http://maree.info/6"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=4",
+     "title": "W-IDF",
+     "comment": "Site d'info sur le spot complet."
+    },
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&sid=cb5eec8969ab74cc2de6e4f27369a8b0&spot_id=33&vec=nnnnnnnnnonnnnnn",
+     "title": "AKIF",
+     "comment": "Site de l'AKIF sur le spot, contenant de nombreuses infos."
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2210",
+     "title": "FFVL",
+     "comment": "Site de la FFVL, avec assez peu d'info."
+    },
+    {
+     "url": "https://kitetrip-planner.com/kite-en-france-spot-de-nord-pdc-wissant/",
+     "title": "Kitetrip-planner",
+     "comment": "Site un peu marketing sur le spot de Wissant, avec les stats de vents / mois"
+    }
+   ]
+  },
+  {
+   "id": "wim",
+   "name": "Wimereux",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": 2.5,
+   "lat": 50.7654,
+   "lng": 1.6052,
+   "z0": 4.8,
+   "shortDesc": "<p>Spot que je ne connais pas beaucoup.</p>",
+   "desc": "<p>Il n'y pas de de plage à marée haute.<br />Attention aussi aux zones Rocheuses au sud (fort de Croix) et au nord de la Plage.<br />Attention plage interdite au kitesurf en pleine saison (Juillet-Aoùt).</p>",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "<p>En arrivant par l'autoroute A16 sortir à Wimereux sud et à l'entrée de la ville, suivre les indications \"Centre Régional de voile\", \"Digue de mer\". Possibilités de se garer sur des places de parking face à la mer ou à proximité du club nautique.</p>",
+   "distKm": 265,
+   "distKmHighway": 252,
+   "timeMin": 167,
+   "toll": 20,
+   "foil": true,
+   "summerConstraint": true,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      6.0
+     ]
+    ],
+    "warn": [
+     [
+      6.0,
+      7.5
+     ]
+    ],
+    "ko": [
+     [
+      7.5,
+      10.0
+     ]
+    ]
+   },
+   "dirs": [
+    0,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/wimereux",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48354&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/wimereux/62930",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-wimereux-4-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2153",
+    "waterTemp": "http://www.meteocity.com/france/plage/wissant_p62899/",
+    "tide": "http://maree.info/7"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2209",
+     "title": "Titre 2",
+     "comment": "Commentaire 3"
+    },
+    {
+     "url": "http://www.wimereux.biz/bigwebcam.htm",
+     "title": "Titre 4",
+     "comment": "Commentaire 4"
+    },
+    {
+     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1170-wimereux.html",
+     "title": "Titre 5",
+     "comment": "Commentaire 5"
+    }
+   ]
+  },
+  {
+   "id": "bsm",
+   "name": "Boulogne sur mer",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": null,
+   "lat": 50.7307,
+   "lng": 1.594,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Par vent de SO le vent vient du port = raffaleux, mais le spot est protégé par un grand brise-lame, le plan d'eau est plat. <br />Plage de sable.<br />Lieu de repli quand les conditions sont trop difficiles",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Prendre l’A16 et quitter l’autoroute à la sortie 32 : Boulogne-Nord, Wimereux-Sud, Nausicaa.<br /> Suivre les indications Nausicaa et Boulogne et vous arriverez en vue de la rade.<br /> La plage est juste avant le centre Nausicaa.",
+   "distKm": 265,
+   "distKmHighway": 252,
+   "timeMin": 163,
+   "toll": 20,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/boulogne",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=108996&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/boulogne-sur-mer/62200",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-abords-du-port/manche/previsions-meteo-boulogne-sur-mer-287-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2165",
+    "waterTemp": "http://www.meteocity.com/france/plage/wissant_p62899/",
+    "tide": "http://maree.info/7"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=7",
+     "title": "Titre 3",
+     "comment": "Commentaire 4"
+    }
+   ]
+  },
+  {
+   "id": "por",
+   "name": "Le portel",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": null,
+   "lat": 50.7121,
+   "lng": 1.5816,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Par vent de nord et nord-est le spot est relativement plat et donc conseillé pour les débutants, en revanche lors d'un secteur sud-ouest, de force 6 ou plus la mer devient particulièrement mêler à cause d'une digue, cependant cette zone est encore praticable mais il est préférable d'être un pratiquant autonome !",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Voisin de Boulogne-sur-mer",
+   "distKm": 261,
+   "distKmHighway": 235,
+   "timeMin": 172,
+   "toll": 17,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    2,
+    1,
+    2,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/le_portel",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=109010&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-portel/62480",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-plage/bassin-par-defaut/previsions-meteo-plage-du-portel-691-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2411",
+    "waterTemp": "http://www.meteocity.com/france/plage/berck_p62108/",
+    "tide": "http://maree.info/7"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/13162",
+     "title": "Titre 4",
+     "comment": "Commentaire 5"
+    }
+   ]
+  },
+  {
+   "id": "tou",
+   "name": "Touquet/La baie de la Canche",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": 2.5,
+   "lat": 50.5404,
+   "lng": 1.58701,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "<p>La baie de la canche située au Touquet est un pur spot de vitesse.<br />La baie se remplit à marée haute tout en étant protégée des vagues par un banc de sable.<br /><br />N’allez pas trop loin vers l’embouchure. spécialement par marée descendante. A cet endroit les courant et les tourbillons sont violents.<br /><br />Toute orientation de vent mais souvent irrégulier de Nord a Est pratique a marée haute</p>",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "<p>Prendre l’autoroute A16 sortie Le Touquet.<br />Une fois arrivé vers le Touquet dirigez-vous vers le yachting club.<br />A gauche de l’entrée du club se trouve un parking. Entrez dans le parking et prenez la petite route au fond à droite. Elle longe la crête sur 200 mètres puis oblique vers le Touquet à nouveau.<br /><br />Garez vous à proximité du chemin qui descend vers la crique.</p>",
+   "distKm": 241,
+   "distKmHighway": 222,
+   "timeMin": 160,
+   "toll": 17,
+   "foil": true,
+   "summerConstraint": true,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      5.0,
+      10.0
+     ]
+    ],
+    "warn": [
+     [
+      4.0,
+      5.0
+     ]
+    ],
+    "ko": [
+     [
+      0.0,
+      4.0
+     ]
+    ]
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/le_touquet_paris_plage",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48359&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-touquet-paris-plage/62520",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-le-touquet-1788-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2175",
+    "waterTemp": "http://www.meteocity.com/france/plage/berck_p62108/",
+    "tide": "http://maree.info/8"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=6",
+     "title": "Titre 5",
+     "comment": "Commentaire 6"
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2176",
+     "title": "Titre 7",
+     "comment": "Commentaire 7"
+    }
+   ]
+  },
+  {
+   "id": "tob",
+   "name": "Le Touquet base sud",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": null,
+   "lat": 50.5171,
+   "lng": 1.57705,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "La zone de décollage se situe à gauche du chenal lorsqu'on regarde la mer au niveau de la descente pour bateaux et char à voileGrande plage de sable fin réduite lors de grandes marées.<br />Zone de navigation réduite en période estivale ( zone de bain )",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Autoroute A 16 sortie Etaples Le Touquet Le touquet bl Pouget base nautique sud.<br />Stationnement sur parking payant et gratuit.<br /><br />L'accés à la base en voiture est interdit.<br />Descendre depuis le parking à la plage par des escaliers",
+   "distKm": 241,
+   "distKmHighway": 222,
+   "timeMin": 160,
+   "toll": 17,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/le_touquet_paris_plage",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48359&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-touquet-paris-plage/62520",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-le-touquet-1788-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2175",
+    "waterTemp": "http://www.meteocity.com/france/plage/berck_p62108/",
+    "tide": "http://maree.info/8"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2175",
+     "title": "Titre 6",
+     "comment": "Commentaire 7"
+    },
+    {
+     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1171-le-touquet.html",
+     "title": "Titre 8",
+     "comment": "Commentaire 8"
+    }
+   ]
+  },
+  {
+   "id": "ber",
+   "name": "Berck",
+   "region": "Pas de calais",
+   "regionCode": "pdc",
+   "rating": null,
+   "lat": 50.4118,
+   "lng": 1.56233,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Ultra flat dans les baïnes qui sont présentent au dessous de 7m (marée).<br /> En Ouest on longe la mer dans les baïnes, c'est top, mais il ne faut pas être trop nombreux => l’hiver.<br /><br /> <b>Les vagues</b> peuvent être parfois désordonnées<br /><br /><b>Profondeur d'eau</b> : pieds assez loin<br />Grande plage de sable, sans contraintes vis à vis des marées.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "A16 sortie 25 direction Berck<br />Esplanade Parmentier<br /><br /><b>Depuis Paris :</b>222 km / temps de parcours 2h25 / péage 12,4€",
+   "distKm": 230,
+   "distKmHighway": 210,
+   "timeMin": 154,
+   "toll": 15,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/berck-sur-mer",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=1061&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/berck/62600",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-berck-1789-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2162",
+    "waterTemp": "http://www.meteocity.com/france/plage/berck_p62108/",
+    "tide": "http://maree.info/8"
+   },
+   "extraLinks": [
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=5&vec=nnnnnnnnnonnnnnn",
+     "title": "Titre 7",
+     "comment": "Commentaire 8"
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2260",
+     "title": "Titre 9",
+     "comment": "Commentaire 9"
+    }
+   ]
+  },
+  {
+   "id": "fom",
+   "name": "Fort Mahon/Quend",
+   "region": "Somme",
+   "regionCode": "som",
+   "rating": null,
+   "lat": 50.3436,
+   "lng": 1.54889,
+   "z0": 5.1,
+   "shortDesc": null,
+   "desc": "les zones en face des digues protégeant les 2 villes ( Quend / Fort Mahon) sont interdites au kite quelque soit la marée<br /> vagues désordonnées<br />- profondeur d'eau : pieds pas très loin<br />- plage de sable dur<br />- le spot se situe entre les 2 villes espacées d'environ 2 km<br /><br />Mer assez loin à marée basse.<br /><br />Mise à l'eau facile, attention, il y a des vagues, rarement du clapot.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Suivre Fort Mahon",
+   "distKm": 223,
+   "distKmHighway": 191,
+   "timeMin": 154,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/fort_mahon_plage",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=559432&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/fort-mahon-plage/80120",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-fort-mahon-plage-4883-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2400",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-crotoy_p80228/",
+    "tide": "http://maree.info/150"
+   },
+   "extraLinks": [
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=13&vec=nnnnnnnnnonnnnnn",
+     "title": "Titre 8",
+     "comment": "Commentaire 9"
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2215",
+     "title": "Titre 10",
+     "comment": "Commentaire 10"
+    },
+    {
+     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1190-nord-pdc-fort-mahon.html",
+     "title": "Titre 11",
+     "comment": "Commentaire 11"
+    }
+   ]
+  },
+  {
+   "id": "cro",
+   "name": "Le Crotoy",
+   "region": "Somme",
+   "regionCode": "som",
+   "rating": 4,
+   "lat": 50.224,
+   "lng": 1.613,
+   "z0": 5.1,
+   "shortDesc": "<p>Spot à marée haute uniquement.</p>",
+   "desc": "<p>Pied sur plusieurs centaines de mètres, plage de sable, mais fond vaseux.</p><p>Spot pouvant être très fréquenté, avec une aire de décollage réduite.<br /> </p>",
+   "tideDesc": "Navigable à partir de 8m d'eau (marée : coef >50).Courant vers le large à marée descendante",
+   "orientationDesc": "<p><span style=\"color:#16a085\"><strong>Vent Ideal</strong></span>: <strong>Sud-Ouest</strong>. Vent regulier. vent generalement entre 15 et 25knts. On-shore, on navigue parallèlement à la plage avec de petites mousses à passer.</p><p><span style=\"color:#16a085\"><strong>Vent Ideal</strong></span>: Nord-Ouest. Cette direction est side-on tribord. On a des petites vaguelettes à sauter avec 2 avantages supplémentaires par rapport aux directions sud ou sud-ouest :<br />Le vent va vers le fond de la baie ce qui est plus sécurisant.<br />Les petites mousses ont tendance à lisser le plan d’eau. Je le trouve moins clapoteux. Que part sud-ouest.</p><p><span style=\"color:#e67e22\"><strong>Necessitant prudence</strong></span>: <strong>Vent d'Ouest-Nord-Ouest</strong>. Ces vents poussent les pratiquants vers les zones d'habitations ou dans la Baie.</p><p><span style=\"color:#c0392b\"><strong>Danger</strong></span>: Vent de <strong>Sud</strong> et vent de <strong>Nord </strong>car tres instables/raffaleux. Le vent de Nord entraine les riders au large. en cas de probleme et en raison du courant dans la Baie, vous serez automatiquement en peril. Le vent de Sud est le plus imprevisible dans la Baie. Il peut monter sous forme de raffales tres violentes. D'autre part, le retrait de la mer a maree descendante ne permet pas de naviguer correctement en vent de Sud.</p>",
+   "foilDesc": "<p>Pas de fond (pied partout)</p>",
+   "waveDesc": "<p>Quleques vaguellettes, mais &ccedil;a reste un spot flat.</p>",
+   "summerDesc": "<p>A priori pas de contrainte l&#39;&eacute;t&eacute; sur le spot, mis &agrave; part le monde.</p>",
+   "access": "<p>Prendre l’autoroute A16 sortie 23: Abbeville nord (direction A28).<br />Ensuite la direction Le Crotoy est bien panneautée.<br />A l’entrée du Crotoy suivez la direction plage qui vous mènera au remblai.<br />Prenez le jusqu’au bout et garez vous à coté d’un petit parc.</p>",
+   "distKm": 208,
+   "distKmHighway": 178,
+   "timeMin": 144,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      8.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": [
+     [
+      0.0,
+      8.0
+     ]
+    ]
+   },
+   "dirs": [
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/le_crotoy",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=162&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-crotoy/80550",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-le-crotoy-450-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2134",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-crotoy_p80228/",
+    "tide": "http://maree.info/150"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=5",
+     "title": "Site de W-IDF",
+     "comment": "Description plutôt orienté windsurf du spot."
+    },
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=6&vec=nnnnnnnnnonnnnnn",
+     "title": "Site de l'AKIF",
+     "comment": "Description complète du site."
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2163",
+     "title": "Site de la FFVL",
+     "comment": "Description de 2008 du spot."
+    },
+    {
+     "url": "https://kitetrip-planner.com/kite-en-france-spot-de-nord-pdc-le-crotoy/",
+     "title": "Kite Trip",
+     "comment": "Peu d'info si ce n'est les stats de vent."
+    }
+   ]
+  },
+  {
+   "id": "cay",
+   "name": "Cayeux-sur-Mer",
+   "region": "Somme",
+   "regionCode": "som",
+   "rating": 4.5,
+   "lat": 50.205431,
+   "lng": 1.517421,
+   "z0": 5.1,
+   "shortDesc": "<p>Un des meilleur spot de la manche, lorsque ce n'est pas en marée haute.</p>",
+   "desc": "<p>La prévision de Windguru pour Cayeux est en général un peu en dessous du vent effectif<br />La baie du Crotoy créée des courants assez forts. Pour profiter de ce super spot, il faut bien comprendre les effets conjugués de l'orientation du vent, et la marée (voir description sur l'orientation du vent).</p><p>On y croise soubent des phoques.</p>",
+   "tideDesc": "En marée basse la mer se retire loin, mais le spot est très sympa, avec des zones de flat top.En marée haute, le spot est moins propre: c'est le chantier.",
+   "orientationDesc": "<p>Lorsque la tendence du vent est <strong>Ouest</strong> (NO, O ou SO) il est préférable de naviguer <strong>marée descendante</strong>: le vent et le courant de la marée sont contraires. De même pour un vent tendance <strong>Est</strong> et la <strong>marée montante</strong> (mais l'effet est moins fort).</p><p>Dans le cas ou le vent et la marée sont contraires, si vous perdez votre planche, il faut très bien maitriser la nage traquetée. L'avantage c'est qu'on ne passe pas sa session à remonter au vent. </p><p>Lorsque le coef de marée est faible (<40), le courant est plutôt faible, le spot est très sympa.</p>",
+   "foilDesc": "<p>Faible profondeur,&nbsp;&agrave; mar&eacute;e basse la mer se retire loin.</p>\n\n<p>Mais on voit des foils qui naviguent, je conseil de bien se renseigner sur les zones naviguables, car on ne voit absolument pas le fond 20 cm max, les mar&eacute;es conjugu&eacute; au sol argileu/sableu emp&eacute;che de voir le fond.</p>",
+   "waveDesc": "<p>Plut&ocirc;t <strong>flat </strong>lorsque ce n&#39;est <strong>pas mar&eacute;e haute</strong>.</p>\n\n<p>Lorsque <strong>mar&eacute;e descendente</strong> et vent principalement <strong>Ouest</strong>, il y a de <strong>belles vagues</strong> qui peuvent se cr&eacute;&eacute;er.</p>",
+   "summerDesc": "<p>Aucune contrainte, ce n&#39;est pas une plage de baigneur.</p>",
+   "access": "<p>Accès en venant de l'A16, direction Cayeux sur mer, sortir juste à l'entrée du bourg de la Mollière<br />traverser la Molilière jusqu’au dernier rond-point qui a une sortie sur un immense « parking » de galets.</p>",
+   "distKm": 214,
+   "distKmHighway": 176,
+   "timeMin": 150,
+   "toll": 13.4,
+   "foil": true,
+   "summerConstraint": false,
+   "tide": {
+    "top": [
+     [
+      0.0,
+      8.0
+     ]
+    ],
+    "ok": [
+     [
+      8.0,
+      11.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/cayeux-sur-mer",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=87904&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/cayeux-sur-mer/80410",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-cayeux-2808-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2397",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-crotoy_p80228/",
+    "tide": "http://maree.info/150"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.cayeux-sur-mer.fr/webcam/",
+     "title": "Webcam",
+     "comment": "Webcam sur cayeux (proche su spot)."
+    },
+    {
+     "url": "http://forum.flysurf.com/bar/cayeux-sur-mer-spot-de-kite-t41556-10.html",
+     "title": "Spot dangereux ???",
+     "comment": "Forum sur la dangerosité supposé du spot… Ca sent le bullshit de certains locaux."
+    }
+   ]
+  },
+  {
+   "id": "stau",
+   "name": "Saint Aubin",
+   "region": "Seine-Maritime",
+   "regionCode": "sem",
+   "rating": null,
+   "lat": 49.893,
+   "lng": 0.862,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Spot avec grande plage, sans risque.<br />seule spot de Haute-Normandie qui fonctionne par Est<br />Le vent y est un peu plus fort que dans le Calvados ou au Havre",
+   "tideDesc": "A <b>marée basse</b>, le spot est idéal: plage de sable et beaucoup de place pour décoller sa voile.<br /><br />En revanche, à <b>marée haute</b>, le décollage est plus laborieux, voir <b>dangereux au dessus de 7m</b>. Il y a tres peu de place pour décoller, et l'attérissage, comme le décollage se fiat proche des falaises. Réserver au sucidaire de trés bon niveau.<br /><br /><b>Marée descendante</b>: les vagues se font plus nettes.<br /><br /><b>Pas mal de courant</b>. il va de gauche à droite à la marée descendante et s'inverse à la remontante. C'est à dire par SO, choisis une marée descendante (ou une montante par NE).",
+   "orientationDesc": "Par <b>sud-ouest</b>, le vent est side-off-shore.<br /><br />Par <b>ouest-sud-ouest</b>, orientation idéale : side shore, mais il faut un peu s'écarter de la falaise (en allant vers Saint-Aubin centre).<br /><br />Par <b>Ouest</b>, très bien aussi, mais on est alors side on sohre pour surfer et side pour sauter (les vagues ne sont pas parallèles à la plage.<br /><br />Par <b>Nord-Ouest</b> vent on-shore vagues pouvant être assez grosses, avec de gros paquet (barre pas facile à passer (il faut de la toile, du volume et un niveau certan).<br /><br />Par <b>Nord-est</b> très sympa aussi et vent on shore avec des vagues qui peuvent monter dans la journée.<br /><br />Par <b>est</b> un des seul spots de haute Normandie à fonctionner : side off shore irrégulier.",
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "On peut passer par Rouen puis direction Dieppe ou continuer sur l'A13 pour prendre le pont de Brotonne en passant par Yvetot et La Chappelle sur Dun (un peu plus long mais on évite le centre ville de Rouen). Dans tout les cas on arrive à Bourg le Dun, où  l’on prend la route de Saint-Aubin Sur Mer.<br />Dans Saint-Aubin prendre a gauche dans le début du village: route de Saussemare, 2km a droite (avant une montée) parking.",
+   "distKm": 198,
+   "distKmHighway": 169,
+   "timeMin": 142,
+   "toll": 6,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      7.0
+     ]
+    ],
+    "warn": [
+     [
+      7.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/saint_aubin_sur_mer",
+    "windguru": "http://www.windguru.cz/fr/index.php?vs=1&sc=371294",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/saint-aubin-sur-mer/76740",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-saint-aubin-sur-mer-185-1.php",
+    "merteo": "http://www.merteo.fr/?spot=2381",
+    "waterTemp": "http://www.meteocity.com/france/plage/dieppe_p76217/",
+    "tide": "http://maree.info/14"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=1",
+     "title": "Balise de vent",
+     "comment": "Balise de vent de la FFVL, permettant d'avoir le vent et son orientation en direct…"
+    },
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=4&vec=nnnnnnnnnonnnnnn",
+     "title": "akif",
+     "comment": "Site de l'AKIF (Association Kitesurf île de France) sur Saint Aubin. Page complet sur le spot et les conditions de navigation"
+    },
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2247",
+     "title": "FFVL",
+     "comment": "Page de la FFVL (Fédération Française de Voile Libre) sur le spot de Saint Aubin. Pas beaucoup d'info (dernière mise à jour 2010)."
+    }
+   ]
+  },
+  {
+   "id": "vsm",
+   "name": "Veulettes-sur-Mer",
+   "region": "Seine-Maritime",
+   "regionCode": "sem",
+   "rating": null,
+   "lat": 49.85421,
+   "lng": 0.60348,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Attention à mi-marée on ne voit pas les plateaux rocheux.<br />A marée basse avec un coef moyen <80 une baie assez grande se forme avec peu d’eau et du sable en dessous.<br />C'est spot que j'aime beaucoup, malgrès la faible fréquentation, et surtout une plage de galet à marée haute.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Dans Veulette même",
+   "distKm": 202,
+   "distKmHighway": 170,
+   "timeMin": 140,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      7.0
+     ]
+    ],
+    "warn": [
+     [
+      7.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/veulettes_sur_mer",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48371&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/veulettes-sur-mer/76450",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-veulettes-1795-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2142",
+    "waterTemp": "http://www.meteocity.com/france/plage/dieppe_p76217/",
+    "tide": "http://maree.info/15"
+   },
+   "extraLinks": [
+    {
+     "url": "http://new.funandkite.com/v2/forum_topic_view-id_topic-15158-titretopic-session+kite+veulette+sur+mer.html",
+     "title": "Titre 12",
+     "comment": "Commentaire 13"
+    }
+   ]
+  },
+  {
+   "id": "ant",
+   "name": "Antifer",
+   "region": "Seine-Maritime",
+   "regionCode": "sem",
+   "rating": null,
+   "lat": 49.661754,
+   "lng": 0.152109,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "L’arrivée sur le spot est somptueuse.<br /><br />Antifer est un des meilleurs spots lorsque le vent tourne Sud-Ouest avec pas mal de houle et un wind super régulier qui arrive sideshore.<br />La plupart du temps lorsque y'a pétole sur toute la région, Antifer offre 15/20 noeuds Sud Sud-Ouest grâce a l'accélération du vent dû aux falaises.<br /><br />Le spot fonctionne de Sud-Ouest à Nord-Ouest, les autres orientations sont super irrégulières et le vent fait n'importe quoi = dévente et galère a gogo. <br />Bon spots de vagues par Sud-Ouest pour les plus forts.<br /><br />Attention par Sud Ouest, la digue du terminal pétrolier attire les kiters et les planchistes comme un aimant.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Depuis Paris : A13 direction le Havre, puis au Havre, passer a St-Adresse puis direction Etretat. 20 Kms après le Havre, faites gaffe, il faut tourner a gauche direction St-Jouin. Puis direction le\"Terminal Pétrolier\"<br />Garez vous tout au bout du parking a  gauche du port",
+   "distKm": 211,
+   "distKmHighway": 184,
+   "timeMin": 138,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      7.0
+     ]
+    ],
+    "warn": [
+     [
+      7.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    2,
+    2,
+    2,
+    0,
+    2,
+    2,
+    0
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/antifer",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48376&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/la-poterie-cap-d-antifer/76280",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-antifer-312-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2128",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-havre_p76351/",
+    "tide": "http://maree.info/17"
+   },
+   "extraLinks": [
+    {
+     "url": "http://kiteandfun.chez-alice.fr/lesautresspots.html",
+     "title": "Titre 13",
+     "comment": "Commentaire 14"
+    },
+    {
+     "url": "http://rkite.free.fr/phpBB3/viewtopic.php?f=6&t=233",
+     "title": "Titre 15",
+     "comment": "Commentaire 15"
+    }
+   ]
+  },
+  {
+   "id": "oct",
+   "name": "Spot Secret - Octeville",
+   "region": "Seine-Maritime",
+   "regionCode": "sem",
+   "rating": null,
+   "lat": 49.649,
+   "lng": 0.086623,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "On navigue par Nord-Est avec des tops conditions",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Si vous venez du havre allez direction Etretat par la D940. Vous allez forcément tombez après 7 ou 8 Km sur le 1er giratoire d'Octeville (pas celui avec le cheval). Arrivez a celui-ci continuez vers Etretat et 400M après le giratoire (toujours sur la 940) il faut prendre la route qui part à gauche (en face se trouve un garage citroen). Continuez tout droit tout le temps (environ 1,5 Km) et vous arrivez alors sur un petit parking en haut de la falaise.<br />Déjà si vous étes arrivés là c'est pa si mal. Maintenant préparez-vous a descendre la valeuse. Vous devriez voir a gauche du parking l'entrée de la valeuse. Descendez-là et vous arrivez sur une plage avec plein de rochers et de galets (= mission impossible pour kiter). Il faut alors commencer à marcher vers la droite pour rejoindre le spot (environ 15 mn à tout casser). Le site est facile à repérer car il se cré une grande baie de sable d'environ 400 m. Normalement plus ou moins en face du spot il y'a une assez grosse cabane abandonnée.",
+   "distKm": 201,
+   "distKmHighway": 186,
+   "timeMin": 126,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    2,
+    2,
+    2,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/octeville",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=71154&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/octeville-sur-mer/76930",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-havre_p76351/",
+    "tide": "http://maree.info/17"
+   },
+   "extraLinks": [
+    {
+     "url": "http://kiteandfun.chez-alice.fr/lespotsecret.html",
+     "title": "Titre 14",
+     "comment": "Commentaire 15"
+    }
+   ]
+  },
+  {
+   "id": "stad",
+   "name": "Sainte-Adresse",
+   "region": "Seine-Maritime",
+   "regionCode": "sem",
+   "rating": null,
+   "lat": 49.505,
+   "lng": 0.074,
+   "z0": 4.8,
+   "shortDesc": null,
+   "desc": "Plage de gros galet.<br />La plage la plus polyvalente quant aux orientations de vent en Haute Normandi.<br />Bon thermique de Nord-Est au printemps et en été: de mai à juin c’est la direction du thermique qui peut monter à 20 nœuds alors qu’il y a un petit souffle le matin. Attention il coupe assez brutalement aux alentours de 17-18 heures.<br /><br />L’inconvénient du Nord-Est est que la zone sous le vent du cap est déventée. Il faut quelque fois marcher en s’éloignant du havre vers la plage appelée « le bout du monde » pour trouver une mise à l’eau ventée. Pour cela il faut prendre le chemin en contrebas de la promenade et passer la baraque du club de planchistes.<br /><br />A marée descendante, vent et courant pousse vers le Havre.<br /><br />Les courants de l’estuaire sont très importants. A marée descendante ils vous sortent de la baie.<br />Par Sud Sud-Est, préférez le spot de \"la digue\" nord. Lorsque ca souffle de Nord à Nord-Est il faut se débrouiller pour rejoindre la plage de Saint-Adresse (au cap de la Hève) sinon le vent est super irrégulier à cause de la colline situé à droite du spot.<br />Par Ouest, Ouest Sud-Ouest et Nord-Ouest dirigez vous au milieu de la plage à la hauteur de la résidence le Ponant..",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Prendre l’A13 puis la bifurcation jusqu’au Havre. Ensuite suivre les indications pour aller vers la plage. La longer en allant vers le nord jusqu’à Saint-Adresse. On entre dans une petite cité avec voie à sens unique qu’il faut suivre jusqu’au fond.",
+   "distKm": 198,
+   "distKmHighway": 185,
+   "timeMin": 135,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      7.0
+     ]
+    ],
+    "warn": [
+     [
+      7.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    2,
+    2,
+    2,
+    -1,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/cap_de_la_heve",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48377&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/sainte-adresse/76310",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-sainte-adresse-189-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2144",
+    "waterTemp": "http://www.meteocity.com/france/plage/le-havre_p76351/",
+    "tide": "http://maree.info/19"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.w-idf.fr/pages/PageSpot.php?spotId=3",
+     "title": "Titre 15",
+     "comment": "Commentaire 16"
+    },
+    {
+     "url": "http://fr.webcams.travel/webcam/1429566220",
+     "title": "Titre 17",
+     "comment": "Commentaire 17"
+    },
+    {
+     "url": "http://fr.webcams.travel/webcam/1429566200-sainte-adresse-le-havre-panoramique-hd",
+     "title": "Titre 18",
+     "comment": "Commentaire 18"
+    },
+    {
+     "url": "http://kiteandfun.chez-alice.fr/lespotduhavre.html",
+     "title": "Titre 19",
+     "comment": "Commentaire 19"
+    }
+   ]
+  },
+  {
+   "id": "hou",
+   "name": "Houlgate",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.2995,
+   "lng": -0.085487,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "Attention à marée haute peu de place + shorebreak<br />Zone réservée pour le Kite surf se situe après le poste de secours en prenant la direction de Dives-Sur-Mer (après le Temple).<br />Spot accessible en train …",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Suivre Houlgate",
+   "distKm": 211,
+   "distKmHighway": 187,
+   "timeMin": 137,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    0,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/houlgate",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48381&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/houlgate/14510",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-abords-du-port/manche/previsions-meteo-houlgate-271-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2121",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/24"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2167",
+     "title": "Titre 16",
+     "comment": "Commentaire 17"
+    },
+    {
+     "url": "http://www.kite-family.com/ou-partir-kiter-en-train-kitesurf-spot-houlgate/",
+     "title": "Titre 18",
+     "comment": "Commentaire 18"
+    }
+   ]
+  },
+  {
+   "id": "cab",
+   "name": "Cabourg",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.299,
+   "lng": -0.092483,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "L’endroit est parfaitement adapté à l’apprentissage du Kitesurf grâce à un plan d’eau avec peu de profondeur à marée basse (2h avant et 2h après) et protégé des vagues par de grand bancs de sable à marée basse.<br />Le spot fonctionne par vent de secteur Ouest, Nord-Ouest, Nord et Nord Est.<br /><br />C'est un spot qui dispose encore de la place, comparé aux spots qui l'entoure. Tout le coté EST de cette plage est une zone de pratique libre du kitesurf tout au long de l'année.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Suivre Cabourg",
+   "distKm": 217,
+   "distKmHighway": 204,
+   "timeMin": 129,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      8.0
+     ]
+    ],
+    "warn": [
+     [
+      8.0,
+      10.0
+     ]
+    ],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    2,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/dives_sur_mer",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48382&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/cabourg/14390",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-cabourg-323-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2114",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/24"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2249",
+     "title": "Titre 17",
+     "comment": "Commentaire 18"
+    }
+   ]
+  },
+  {
+   "id": "dea",
+   "name": "Deauville",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.360814,
+   "lng": 0.059891,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "Espace reservé au kite.<br />Spot accessible par train.<br />Ca peut tres vite etre le chantier, sauf a merré basse ou des baïnes se forment",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Suivre Deauville",
+   "distKm": 200,
+   "distKmHighway": 187,
+   "timeMin": 126,
+   "toll": 11,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    2,
+    2,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://fr.windfinder.com/forecast/deauville",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=48380&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/deauville/14800",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-deauville-1797-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2117",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/23"
+   },
+   "extraLinks": [
+    {
+     "url": "http://akifkite.fr/phpBB3/lc4_spot.php?action=DETAIL&spot_id=34&vec=nnnnnnnnnonnnnnn",
+     "title": "Titre 18",
+     "comment": "Commentaire 19"
+    }
+   ]
+  },
+  {
+   "id": "mfp",
+   "name": "Merville-Franceville-Plage",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.2828,
+   "lng": -0.23139,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "Le spot de Franceville fonctionne essentiellement par brise marine qui vient du nord-est et se lève l'après midi. Mais il fonctionne également trés bien par NW et W, qui peut lever de grosses vagues. Les vents de sud ouest rendent le spot principal Side off, mais permet de surfer parfois de trés longue gauche jamais trés grosses mais trés propres. Enfin tous les secteurs de vent du SE au SW sont navigable dans l'estuaire avec encore de magnifiques flacs, pour être en sécurité. <br />Quand le vent rentre de Nord Est, il y a une sorte d'effet venturi qui accélère largement.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Arrivée dans Franceville il faut rejoindre le boulevard Wattier (qui longe la plage) et se diriger vers l'ouest (à gauche en regardant la mer) au bout de ce boulevard, il y a un rond point et une barrière en bois, ou l'on peut lire 'zone de kitesurf'.<br />Il est interdit de stationner, ni même de rentrer dans le chemin (même en décembre!), on se gare dans la rue (le matos ne craint rien dans les voitures, mais planquez portable et portefeuille). <br /><br />Ensuite vous prenez votre matos sur le dos et empruntez le chemin de terre jusqu'à la plage. Vous arriverez sur le spot (ouah, c'est immense!) ensuite il faudra choisir tout droit, à droite ou à gauche pour aller rider, c'est comme on veut selon l'orientation du vent et son niveau de pratique (attention entre le 1 juillet et le 31 aout la zone réservée au kite est à gauche, mais c'est bien balisé on peut pas se gourer).",
+   "distKm": 223,
+   "distKmHighway": 204,
+   "timeMin": 139,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/merville_franceville_plage",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=549268&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/merville-franceville-plage/14810",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-merville-franceville-plage-466-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2118",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/25"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2174",
+     "title": "Titre 19",
+     "comment": "Commentaire 20"
+    },
+    {
+     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1191-normandie-franceville.html",
+     "title": "Titre 21",
+     "comment": "Commentaire 21"
+    }
+   ]
+  },
+  {
+   "id": "mfb",
+   "name": "Merville-Franceville Baïne",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.2828,
+   "lng": -0.23139,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "Sur le spot de Franceville, il y a une sorte de baïne dans l'estuaire qui apparaît à marée haute (au dessus de 6m d'eau) : voir le plan. <br />Dans cette baïne, l'eau est super flat, il est possible de naviguer sous n'importe qu'elle orientation de vent.<br />Attention les vents de secteurs sud sont des vents qui viennent de terre donc très capricieux, les moins aguerris peuvent être parfois surpris.<br />Quand le vent rentre de Nord Est, il y a une sorte d'effet venturi qui l'accélère.<br /><br />En été la baïne est sur-peuplé (école de kite …), le spot devient quasi impraticable, ce qui rend l'ambiance assez désagréable.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Arrivée à Franceville il faut rester sur la D514 (Route de Cabourg) et se diriger vers l'ouest (à gauche en regardant la mer).<br />Il faut sortir de la ville, et faire 1 km, pour tourner à droite en suivant « Base Nautique de Franceville ».<br /> Continuer la petite route durant environ 1 km, et dans un tournant, vous aures en face de vous un parking. C'est ici qu'il faut se garer.<br /> La il faut aller Nord-Ouest, c'est à dire sur le bunker.Puis continuer Nord Ouest.<br />Si vous êtes arrivé à l'ocean, c'est que vous n'êtes pas allé assez vers l'Ouest. Pas grave longé la plage à l'Ouest (Gauche face à la mer). Vous allez rapidement tomber dessus.",
+   "distKm": 224,
+   "distKmHighway": 204,
+   "timeMin": 139,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/merville_franceville_plage",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=549268&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/merville-franceville-plage/14810",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-merville-franceville-plage-466-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2118",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/25"
+   },
+   "extraLinks": [
+    {
+     "url": "https://intranet.ffvl.fr/sites_pratique/voir/2174",
+     "title": "Titre 19",
+     "comment": "Commentaire 20"
+    },
+    {
+     "url": "http://www.kitetrip-planner.com/fr/guide-des-destinations/spot/1191-normandie-franceville.html",
+     "title": "Titre 21",
+     "comment": "Commentaire 21"
+    }
+   ]
+  },
+  {
+   "id": "oui",
+   "name": "Ouistreham",
+   "region": "Calvados",
+   "regionCode": "cal",
+   "rating": null,
+   "lat": 49.2911,
+   "lng": -0.253973,
+   "z0": 4.7,
+   "shortDesc": null,
+   "desc": "Les vents de nords sont les meilleurs souvent additionnés à une brise thermique.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "De Caen prendre la 4 voie direction Ouistreham car ferry suivre cette indication puis casino ou vous trouverez un parking.<br />Le parking est à coté de la plage.",
+   "distKm": 233,
+   "distKmHighway": 205,
+   "timeMin": 150,
+   "toll": 13,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [
+     [
+      0.0,
+      10.0
+     ]
+    ],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    1,
+    2
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/ouistreham",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=163&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/ouistreham/14150",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-ouistreham-471-0.php",
+    "merteo": "http://www.merteo.fr/?spot=2126",
+    "waterTemp": "http://www.meteocity.com/france/plage/port-en-bessin-huppain_p14515/",
+    "tide": "http://maree.info/25"
+   },
+   "extraLinks": []
+  },
+  {
+   "id": "alm",
+   "name": "Almanarre - Madrague",
+   "region": "Provence-Alpes-Cote d'Azur",
+   "regionCode": "paca",
+   "rating": null,
+   "lat": 49.2911,
+   "lng": -0.253973,
+   "z0": 0.0,
+   "shortDesc": null,
+   "desc": "Spot de sable.",
+   "tideDesc": null,
+   "orientationDesc": null,
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "De Hyeres prendre diréction Giens par la route du sel. Zone de kite  indiqué.",
+   "distKm": 860,
+   "distKmHighway": 851,
+   "timeMin": 490,
+   "toll": 66,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
+    "merteo": "http://www.merteo.fr/?spot=1223",
+    "waterTemp": "http://www.meteocity.com/france/hyeres_v83069/"
+   },
+   "extraLinks": [
+    {
+     "url": "http://federation.ffvl.fr/sites_pratique/voir/2160",
+     "title": "Titre 21",
+     "comment": "Commentaire 22"
+    }
+   ]
+  },
+  {
+   "id": "alb",
+   "name": "Almanarre - Bergerie",
+   "region": "Provence-Alpes-Cote d'Azur",
+   "regionCode": "paca",
+   "rating": null,
+   "lat": 43.047869,
+   "lng": 6.1498,
+   "z0": 0.0,
+   "shortDesc": null,
+   "desc": "En théorie, dans ces conditions, il faut aller sur la plage des salins…<br />Interdit durant l'été.",
+   "tideDesc": null,
+   "orientationDesc": "Lorsque le vent est d'Est : Interdit durant l'été.",
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Entre Hyeres et Giens.",
+   "distKm": 860,
+   "distKmHighway": 851,
+   "timeMin": 490,
+   "toll": 66,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    0,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
+    "merteo": "http://www.merteo.fr/?spot=1223",
+    "waterTemp": "http://www.meteocity.com/france/hyeres_v83069/"
+   },
+   "extraLinks": [
+    {
+     "url": "http://arnaud.molinier.free.fr/carroalmanarre.htm",
+     "title": "Site perso sur les spots de la régions",
+     "comment": "Pas mal d'infos, sur les différents spots de la région, dont l'Almanarre."
+    }
+   ]
+  },
+  {
+   "id": "als",
+   "name": "Almanarre - Salins",
+   "region": "Provence-Alpes-Cote d'Azur",
+   "regionCode": "paca",
+   "rating": null,
+   "lat": 43.107938,
+   "lng": 6.181368,
+   "z0": 0.0,
+   "shortDesc": null,
+   "desc": "Spot officiel de l'Alamanarre par vent d'Est.<br /><br />En revanche, c'est un peu excentré, et le parking est à 50m …",
+   "tideDesc": null,
+   "orientationDesc": "Spot officiel de l'Almanarre en Est.",
+   "foilDesc": null,
+   "waveDesc": null,
+   "summerDesc": null,
+   "access": "Après l'aeroport de Hyeres, en ayant la mer à votre droite, il faut traverser le petit village et son port, pour prendre le 1er parking à droite.",
+   "distKm": 860,
+   "distKmHighway": 851,
+   "timeMin": 490,
+   "toll": 66,
+   "foil": false,
+   "summerConstraint": false,
+   "tide": {
+    "top": [],
+    "ok": [],
+    "warn": [],
+    "ko": []
+   },
+   "dirs": [
+    -1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    -1,
+    -1,
+    -1,
+    -1
+   ],
+   "links": {
+    "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
+    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
+    "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
+    "merteo": "http://www.merteo.fr/?spot=1223",
+    "waterTemp": "http://www.meteocity.com/france/hyeres_v83069/"
+   },
+   "extraLinks": [
+    {
+     "url": "http://www.mer-vent.com/iphp/kite/spots/spot_salins.htm",
+     "title": "Titre 23",
+     "comment": "Commentaire 24"
+    }
+   ]
+  }
+ ]
+}

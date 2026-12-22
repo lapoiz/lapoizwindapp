@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5fa5">
+  <meta name="description" content="Spots de kitesurf, vent et marées en direct">
+  <title>LaPoizWindApp</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="backBtn" hidden aria-label="Retour">‹</button>
+    <h1 id="title">LaPoizWindApp</h1>
+    <button class="icon-btn" id="refreshBtn" aria-label="Actualiser les prévisions">⟳</button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <nav class="days" id="days" aria-label="Jour"></nav>
+
+  <main id="view"></main>
+
+  <nav class="tabbar" aria-label="Navigation">
+    <a href="#/" data-tab="list"><span>🏄</span>Spots</a>
+    <a href="#/map" data-tab="map"><span>🗺️</span>Carte</a>
+    <a href="#/favorites" data-tab="favorites"><span>★</span>Favoris</a>
+    <a href="#/settings" data-tab="settings"><span>⚙️</span>Réglages</a>
+  </nav>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

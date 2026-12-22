@@ -1,0 +1,59 @@
+const CACHE = "lapoizwind-v1";
+const SHELL = [
+  "./", "index.html", "styles.css", "app.js", "config.js", "manifest.webmanifest",
+  "data/spots.json",
+  "icons/icon-192.png", "icons/icon-512.png",
+  "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
+  "vendor/leaflet/images/marker-icon.png", "vendor/leaflet/images/marker-shadow.png",
+  "vendor/leaflet/images/layers.png",
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Prévisions : gérées par l'app (cache localStorage), on laisse passer.
+  if (url.hostname.endsWith("open-meteo.com")) return;
+
+  // Tuiles de carte : cache au fil de l'eau pour consultation hors ligne.
+  if (url.hostname.endsWith("tile.openstreetmap.org")) {
+    e.respondWith(
+      caches.open(CACHE + "-tiles").then(async (c) => {
+        const hit = await c.match(req);
+        if (hit) return hit;
+        const res = await fetch(req);
+        if (res.ok || res.type === "opaque") c.put(req, res.clone());
+        return res;
+      })
+    );
+    return;
+  }
+
+  // Fichiers de l'app et données : réseau d'abord, cache en secours.
+  if (url.origin === self.location.origin || url.hostname.endsWith("googleusercontent.com") || url.hostname === "script.google.com") {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+  }
+});
