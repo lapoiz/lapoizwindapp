@@ -77,7 +77,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/wissant",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=110&sty=m_spot",
+    "windguru": "https://www.windguru.cz/110",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/wissant/62179",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-wissant-298-0.php",
     "merteo": "http://www.merteo.fr/?spot=2157",
@@ -171,7 +171,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/wimereux",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48354&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48354",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/wimereux/62930",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-wimereux-4-0.php",
     "merteo": "http://www.merteo.fr/?spot=2153",
@@ -250,7 +250,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/boulogne",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=108996&sty=m_spot",
+    "windguru": "https://www.windguru.cz/108996",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/boulogne-sur-mer/62200",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-abords-du-port/manche/previsions-meteo-boulogne-sur-mer-287-0.php",
     "merteo": "http://www.merteo.fr/?spot=2165",
@@ -319,7 +319,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/le_portel",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=109010&sty=m_spot",
+    "windguru": "https://www.windguru.cz/109010",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-portel/62480",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-plage/bassin-par-defaut/previsions-meteo-plage-du-portel-691-0.php",
     "merteo": "http://www.merteo.fr/?spot=2411",
@@ -398,7 +398,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/le_touquet_paris_plage",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48359&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48359",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-touquet-paris-plage/62520",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-le-touquet-1788-0.php",
     "merteo": "http://www.merteo.fr/?spot=2175",
@@ -472,7 +472,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/le_touquet_paris_plage",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48359&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48359",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-touquet-paris-plage/62520",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-le-touquet-1788-0.php",
     "merteo": "http://www.merteo.fr/?spot=2175",
@@ -546,7 +546,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/berck-sur-mer",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=1061&sty=m_spot",
+    "windguru": "https://www.windguru.cz/1061",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/berck/62600",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-berck-1789-0.php",
     "merteo": "http://www.merteo.fr/?spot=2162",
@@ -620,7 +620,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/fort_mahon_plage",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=559432&sty=m_spot",
+    "windguru": "https://www.windguru.cz/559432",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/fort-mahon-plage/80120",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-fort-mahon-plage-4883-0.php",
     "merteo": "http://www.merteo.fr/?spot=2400",
@@ -704,7 +704,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/le_crotoy",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=162&sty=m_spot",
+    "windguru": "https://www.windguru.cz/162",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/le-crotoy/80550",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-le-crotoy-450-0.php",
     "merteo": "http://www.merteo.fr/?spot=2134",
@@ -793,7 +793,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/cayeux-sur-mer",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=87904&sty=m_spot",
+    "windguru": "https://www.windguru.cz/87904",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/cayeux-sur-mer/80410",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-cayeux-2808-0.php",
     "merteo": "http://www.merteo.fr/?spot=2397",
@@ -872,7 +872,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/saint_aubin_sur_mer",
-    "windguru": "http://www.windguru.cz/fr/index.php?vs=1&sc=371294",
+    "windguru": "https://www.windguru.cz/371294",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/saint-aubin-sur-mer/76740",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-saint-aubin-sur-mer-185-1.php",
     "merteo": "http://www.merteo.fr/?spot=2381",
@@ -956,7 +956,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/veulettes_sur_mer",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48371&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48371",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/veulettes-sur-mer/76450",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-veulettes-1795-0.php",
     "merteo": "http://www.merteo.fr/?spot=2142",
@@ -1030,7 +1030,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/antifer",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48376&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48376",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/la-poterie-cap-d-antifer/76280",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-antifer-312-0.php",
     "merteo": "http://www.merteo.fr/?spot=2128",
@@ -1104,7 +1104,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/octeville",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=71154&sty=m_spot",
+    "windguru": "https://www.windguru.cz/71154",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/octeville-sur-mer/76930",
     "waterTemp": "http://www.meteocity.com/france/plage/le-havre_p76351/",
     "tide": "http://maree.info/17"
@@ -1176,7 +1176,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/cap_de_la_heve",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48377&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48377",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/sainte-adresse/76310",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-sainte-adresse-189-0.php",
     "merteo": "http://www.merteo.fr/?spot=2144",
@@ -1260,7 +1260,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/houlgate",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48381&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48381",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/houlgate/14510",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-abords-du-port/manche/previsions-meteo-houlgate-271-0.php",
     "merteo": "http://www.merteo.fr/?spot=2121",
@@ -1339,7 +1339,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/dives_sur_mer",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48382&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48382",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/cabourg/14390",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-cabourg-323-0.php",
     "merteo": "http://www.merteo.fr/?spot=2114",
@@ -1408,7 +1408,7 @@
    ],
    "links": {
     "windfinder": "http://fr.windfinder.com/forecast/deauville",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=48380&sty=m_spot",
+    "windguru": "https://www.windguru.cz/48380",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/deauville/14800",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-deauville-1797-0.php",
     "merteo": "http://www.merteo.fr/?spot=2117",
@@ -1477,7 +1477,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/merville_franceville_plage",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=549268&sty=m_spot",
+    "windguru": "https://www.windguru.cz/549268",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/merville-franceville-plage/14810",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-merville-franceville-plage-466-0.php",
     "merteo": "http://www.merteo.fr/?spot=2118",
@@ -1551,7 +1551,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/merville_franceville_plage",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=549268&sty=m_spot",
+    "windguru": "https://www.windguru.cz/549268",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/merville-franceville-plage/14810",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-merville-franceville-plage-466-0.php",
     "merteo": "http://www.merteo.fr/?spot=2118",
@@ -1625,7 +1625,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/ouistreham",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=163&sty=m_spot",
+    "windguru": "https://www.windguru.cz/163",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/ouistreham/14150",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/manche/previsions-meteo-ouistreham-471-0.php",
     "merteo": "http://www.merteo.fr/?spot=2126",
@@ -1683,7 +1683,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "windguru": "https://www.windguru.cz/14",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
     "merteo": "http://www.merteo.fr/?spot=1223",
@@ -1746,7 +1746,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "windguru": "https://www.windguru.cz/14",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
     "merteo": "http://www.merteo.fr/?spot=1223",
@@ -1809,7 +1809,7 @@
    ],
    "links": {
     "windfinder": "http://www.windfinder.com/forecast/hyeres_almanarre",
-    "windguru": "http://www.windguru.cz/fr/index.php?sc=14&sty=m_spot",
+    "windguru": "https://www.windguru.cz/14",
     "meteofrance": "http://www.meteofrance.com/previsions-meteo-france/hyeres/83400",
     "meteoconsult": "http://marine.meteoconsult.fr/meteo-marine/meteo-spots-de-glisse/bassin-par-defaut/previsions-meteo-almanarre-5391-0.php",
     "merteo": "http://www.merteo.fr/?spot=1223",

@@ -71,6 +71,12 @@ function sanitizeHtml(html) {
   return doc.body.firstChild.innerHTML;
 }
 
+// Anciennes URL Windguru (index.php?sc=123) → format actuel (windguru.cz/123).
+function fixLink(url) {
+  const m = /windguru\.cz\/.*[?&]sc=(\d+)/.exec(url || "");
+  return m ? `https://www.windguru.cz/${m[1]}` : url;
+}
+
 function stars(note) {
   if (note == null) return "";
   const full = Math.floor(note);
@@ -509,7 +515,7 @@ function renderDetail(id) {
   const linkNames = { windfinder: "Windfinder", windguru: "Windguru", meteofrance: "Météo-France", meteoconsult: "MeteoConsult",
     allosurf: "AlloSurf", merteo: "Merteo", waterTemp: "T° de l'eau", webcam: "Webcam", beacon: "Balise", tide: "Marées" };
   const links = Object.entries(spot.links || {}).map(([k, url]) =>
-    `<a href="${esc(url)}" target="_blank" rel="noopener">${linkNames[k] || k}</a>`).join("");
+    `<a href="${esc(fixLink(url))}" target="_blank" rel="noopener">${linkNames[k] || k}</a>`).join("");
   const tideRanges = ["top", "ok", "warn", "ko"].filter((k) => spot.tide?.[k]?.length)
     .map((k) => `<span class="cell ${k}">${TIDE_LABELS[k]} ${spot.tide[k].map(([a, b]) => `${a}–${b} m`).join(", ")}</span>`).join(" ");
 
@@ -528,7 +534,7 @@ function renderDetail(id) {
 
     <div class="actions">
       ${hasCoords(spot) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a>` : ""}
-      ${spot.links?.windguru ? `<a class="btn secondary" href="${esc(spot.links.windguru)}" target="_blank" rel="noopener"><img src="icons/windguru.png" alt="" class="btn-logo">Windguru</a>` : ""}
+      ${spot.links?.windguru ? `<a class="btn secondary" href="${esc(fixLink(spot.links.windguru))}" target="_blank" rel="noopener"><img src="icons/windguru.png" alt="" class="btn-logo">Windguru</a>` : ""}
       ${hasCoords(spot) ? `<button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
       ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
