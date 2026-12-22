@@ -527,9 +527,9 @@ function renderDetail(id) {
     </div>
 
     <div class="actions">
-      ${hasCoords(spot) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a>
-      <a class="btn secondary" href="https://waze.com/ul?ll=${spot.lat},${spot.lng}&navigate=yes" target="_blank" rel="noopener">🚗 Waze</a>
-      <button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
+      ${hasCoords(spot) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a>` : ""}
+      ${spot.links?.windguru ? `<a class="btn secondary" href="${esc(spot.links.windguru)}" target="_blank" rel="noopener"><img src="icons/windguru.png" alt="" class="btn-logo">Windguru</a>` : ""}
+      ${hasCoords(spot) ? `<button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
       ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
 

@@ -1,8 +1,8 @@
-const CACHE = "lapoizwind-v2";
+const CACHE = "lapoizwind-v3";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "admin.js", "github.js", "config.js", "manifest.webmanifest",
   "data/spots.json",
-  "icons/icon-192.png", "icons/icon-512.png",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/windguru.png",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "vendor/leaflet/images/marker-icon.png", "vendor/leaflet/images/marker-shadow.png",
   "vendor/leaflet/images/layers.png",
