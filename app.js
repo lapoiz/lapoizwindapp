@@ -137,7 +137,7 @@ async function loadSpots() {
 }
 
 function forecastKey() {
-  return state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
+  return "v2|" + state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
 }
 
 const hasCoords = (s) => typeof s.lat === "number" && typeof s.lng === "number";
@@ -164,7 +164,7 @@ async function loadForecast(force = false) {
         if (!r.ok) throw new Error("vent " + r.status);
         return r.json();
       }),
-      fetch(`https://marine-api.open-meteo.com/v1/marine?${common}&hourly=sea_level_height_msl`)
+      fetch(`https://marine-api.open-meteo.com/v1/marine?${common}&hourly=sea_level_height_msl,wave_height,wave_period,sea_surface_temperature`)
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
     ]);
@@ -179,6 +179,9 @@ async function loadForecast(force = false) {
         gust: w.hourly.wind_gusts_10m,
         dir: w.hourly.wind_direction_10m,
         msl: m?.hourly?.sea_level_height_msl ?? [],
+        wave: m?.hourly?.wave_height ?? [],
+        wavePeriod: m?.hourly?.wave_period ?? [],
+        sst: m?.hourly?.sea_surface_temperature ?? [],
         days: w.daily.time.map((d, j) => ({ date: d, sunrise: w.daily.sunrise[j], sunset: w.daily.sunset[j] })),
       };
     });
@@ -197,6 +200,40 @@ async function loadForecast(force = false) {
 
 // ---------- Calcul des conditions ----------
 
+// Hauteur d'eau calée sur maree.info : échelle × niveau Open-Meteo (décalé dans le temps) + z0.
+function mslAt(f, x) {
+  const i = Math.floor(x), t = x - i;
+  const a = f.msl?.[i], b = f.msl?.[i + 1];
+  if (a == null) return null;
+  if (t === 0) return a;
+  return b == null ? null : a + (b - a) * t;
+}
+
+function tideHeightAt(spot, f, x) {
+  const v = mslAt(f, x - (spot.tideShift || 0) / 60);
+  return v == null ? null : (spot.tideScale ?? 1) * v + (spot.z0 || 0);
+}
+
+// Pleines et basses mers du jour (interpolation parabolique autour des extrêmes horaires).
+function tideExtremes(spot, f, date) {
+  const y = f.msl || [], out = [];
+  const shiftH = (spot.tideShift || 0) / 60;
+  for (let i = 1; i < y.length - 1; i++) {
+    const a = y[i - 1], b = y[i], c = y[i + 1];
+    if (a == null || b == null || c == null) continue;
+    const pm = b >= a && b > c;
+    if (!pm && !(b <= a && b < c)) continue;
+    const den = a - 2 * b + c;
+    const off = den ? 0.5 * (a - c) / den : 0;
+    const when = new Date(new Date(f.time[i]).getTime() + (off + shiftH) * 3600000);
+    if (localDateStr(when) !== date) continue;
+    const h = (spot.tideScale ?? 1) * (b - 0.25 * (a - c) * off) + (spot.z0 || 0);
+    const coef = pm && spot.tideUnit ? Math.round(100 * (h - (spot.z0 || 0)) / spot.tideUnit) : null;
+    out.push({ pm, when, h, coef });
+  }
+  return out;
+}
+
 function tideClass(spot, height) {
   const t = spot.tide || {};
   const kinds = ["top", "ok", "warn", "ko"];
@@ -211,8 +248,8 @@ function evalHour(spot, f, i) {
   const speed = f.speed[i] == null ? null : Math.round(f.speed[i]);
   const gust = f.gust[i] == null ? null : Math.round(f.gust[i]);
   const dir = f.dir[i];
-  const msl = f.msl?.[i];
-  const tideH = msl == null ? null : Math.round((msl + (spot.z0 || 0)) * 10) / 10;
+  const th = tideHeightAt(spot, f, i);
+  const tideH = th == null ? null : Math.round(th * 10) / 10;
   const tide = tideClass(spot, tideH);
   if (speed == null || dir == null) return { level: "none", tide, tideH };
   const sector = Math.round((dir % 360) / 22.5) % 16;
@@ -288,7 +325,14 @@ function renderDays() {
   const days = availableDays();
   const today = localDateStr();
   const future = days.filter((d) => d >= today);
-  if (!state.day || !future.includes(state.day)) state.day = future[0] || days[0];
+  if (!state.dayChosen || !future.includes(state.day)) {
+    // Par défaut : aujourd'hui, ou demain si le soleil est déjà couché.
+    let pick = future[0] || days[0];
+    const any = state.forecast && Object.values(state.forecast)[0];
+    const sun = any?.days.find((d) => d.date === pick);
+    if (pick === today && sun && new Date() > new Date(sun.sunset) && future[1]) pick = future[1];
+    state.day = pick;
+  }
   $("#days").innerHTML = future.map((d, i) =>
     `<button data-day="${d}" class="${d === state.day ? "active" : ""}">${esc(dayLabel(d, i))}</button>`).join("");
 }
@@ -297,6 +341,7 @@ $("#days").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-day]");
   if (!b) return;
   state.day = b.dataset.day;
+  state.dayChosen = true;
   render();
 });
 
@@ -483,6 +528,90 @@ function arrow(dir) {
   return `<span class="arrow" style="transform:rotate(${dir + 180}deg)">↑</span>`;
 }
 
+const fmtTime = (d) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+// Graphique de la journée : vent moyen, rafales, niveau par heure et courbe de marée.
+function dayChart(spot, f, date, extremes) {
+  const base = f.time.findIndex((t) => t.startsWith(date));
+  if (base < 0) return "";
+  const H0 = 6, H1 = 22, W = 340, padL = 26, padR = 8, top = 8, windH = 110, gap = 14, tideH = spot.links?.tide ? 42 : 0;
+  const Hsvg = top + windH + 18 + (tideH ? gap + tideH + 10 : 0);
+  const x = (h) => padL + ((h - H0) / (H1 - H0)) * (W - padL - padR);
+  const hrs = [];
+  for (let h = H0; h <= H1; h++) {
+    const i = base + h;
+    if (f.speed[i] == null) continue;
+    hrs.push({ h, i, e: evalHour(spot, f, i) });
+  }
+  if (!hrs.length) return "";
+  const { windMin, windMax } = state.settings;
+  const ymax = Math.ceil(Math.max(windMin + 5, ...hrs.map((p) => p.e.gust ?? 0)) / 5) * 5;
+  const y = (v) => top + windH - (v / ymax) * windH;
+  const day = f.days.find((d) => d.date === date);
+  const sunrise = day ? new Date(day.sunrise) : null, sunset = day ? new Date(day.sunset) : null;
+  const hourOf = (d) => d.getHours() + d.getMinutes() / 60;
+  const colors = { top: "#19c37d", ok: "#7ed957", warn: "#ffb020", ko: "#ef4d4d", nowind: "#5b6f82", none: "transparent" };
+  const step = (W - padL - padR) / (H1 - H0);
+
+  let svg = `<svg viewBox="0 0 ${W} ${Hsvg}" class="chart" role="img" aria-label="Vent et marée de la journée">`;
+  for (const p of hrs) {
+    svg += `<rect x="${x(p.h) - step / 2}" y="${top}" width="${step}" height="${windH}" fill="${colors[p.e.level]}" opacity=".28"/>`;
+  }
+  if (sunrise && hourOf(sunrise) > H0) svg += `<rect x="${x(H0) - step / 2}" y="${top}" width="${x(hourOf(sunrise)) - x(H0) + step / 2}" height="${windH + (tideH ? gap + tideH + 18 : 0)}" fill="#000" opacity=".35"/>`;
+  if (sunset && hourOf(sunset) < H1) svg += `<rect x="${x(hourOf(sunset))}" y="${top}" width="${x(H1) + step / 2 - x(hourOf(sunset))}" height="${windH + (tideH ? gap + tideH + 18 : 0)}" fill="#000" opacity=".35"/>`;
+  for (const v of [0, ymax / 2, ymax]) {
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#2b4d6c" stroke-width=".6"/>
+      <text x="${padL - 4}" y="${y(v) + 3}" text-anchor="end" font-size="8" fill="#9db6cc">${v}</text>`;
+  }
+  for (const v of [windMin, windMax].filter((v) => v <= ymax)) {
+    svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#ffd23f" stroke-width=".8" stroke-dasharray="3 3"/>`;
+  }
+  const path = (key) => hrs.filter((p) => p.e[key] != null).map((p, k) => `${k ? "L" : "M"}${x(p.h).toFixed(1)},${y(p.e[key]).toFixed(1)}`).join("");
+  svg += `<path d="${path("gust")}" fill="none" stroke="#9db6cc" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="${path("speed")}" fill="none" stroke="#fff" stroke-width="2.2"/>`;
+  for (let h = H0; h <= H1; h += 2) {
+    svg += `<text x="${x(h)}" y="${top + windH + 12}" text-anchor="middle" font-size="8" fill="#9db6cc">${h}h</text>`;
+  }
+
+  if (tideH) {
+    const t0 = top + windH + 18 + gap;
+    const pts = [];
+    for (let h = H0; h <= H1; h += 0.25) {
+      const v = tideHeightAt(spot, f, base + h);
+      if (v != null) pts.push([h, v]);
+    }
+    if (pts.length > 1) {
+      const lo = Math.min(...pts.map((p) => p[1])), hi = Math.max(...pts.map((p) => p[1]));
+      const ty = (v) => t0 + tideH - ((v - lo) / Math.max(hi - lo, 0.5)) * (tideH - 10);
+      const line = pts.map(([h, v], k) => `${k ? "L" : "M"}${x(h).toFixed(1)},${ty(v).toFixed(1)}`).join("");
+      svg += `<path d="${line}L${x(pts[pts.length - 1][0])},${t0 + tideH}L${x(pts[0][0])},${t0 + tideH}Z" fill="#2fa3ff" opacity=".35"/>
+        <path d="${line}" fill="none" stroke="#2fa3ff" stroke-width="1.5"/>
+        <text x="${padL - 4}" y="${t0 + 8}" text-anchor="end" font-size="8" fill="#9db6cc">🌊</text>`;
+      for (const e of extremes) {
+        const hh = hourOf(e.when);
+        if (hh < H0 || hh > H1) continue;
+        svg += `<circle cx="${x(hh)}" cy="${ty(e.h)}" r="2.5" fill="#fff"/>
+          <text x="${x(hh)}" y="${e.pm ? ty(e.h) - 4 : ty(e.h) + 9}" text-anchor="middle" font-size="8" fill="#eaf3fb">${e.pm ? "PM" : "BM"} ${fmtTime(e.when)}</text>`;
+      }
+    }
+  }
+  return svg + `</svg>
+    <div class="legend"><span><i style="background:#fff"></i>Vent moyen</span><span><i style="background:#9db6cc"></i>Rafales</span>
+    <span><i style="background:#ffd23f"></i>Plage navigable</span>${tideH ? `<span><i style="background:#2fa3ff"></i>Hauteur d'eau</span>` : ""}</div>`;
+}
+
+async function shareSpot(spot) {
+  const url = `${location.origin}${location.pathname}#/spot/${encodeURIComponent(spot.id)}`;
+  try {
+    if (navigator.share) await navigator.share({ title: spot.name, text: `${spot.name} – LaPoizWindApp`, url });
+    else {
+      await navigator.clipboard.writeText(url);
+      showBanner("🔗 Lien copié dans le presse-papiers.");
+      setTimeout(() => showBanner(""), 3000);
+    }
+  } catch { /* partage annulé */ }
+}
+
 function renderDetail(id) {
   const spot = state.spots.find((s) => s.id === id);
   if (!spot) { view.innerHTML = `<div class="empty">Spot introuvable.</div>`; return; }
@@ -503,14 +632,37 @@ function renderDetail(id) {
       if (h.level === "none") continue;
       if (!current && (state.day !== localDateStr() ? hour >= 13 : hour >= nowHour)) current = h;
       const night = hour < sunrise || hour > sunset;
+      const wv = f.wave?.[i];
       rows += `<tr class="${night ? "night" : ""}">
         <td>${hour}h</td>
         <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small></td>
         <td><span class="cell ${h.dirLevel}">${arrow(h.dir)} ${DIR_LABELS[h.sector]}</span></td>
-        <td><span class="cell ${h.tide}">${h.tideH != null ? h.tideH.toFixed(1) + " m" : "—"}</span></td>
+        <td><span class="cell ${h.tide}">${h.tideH != null && spot.links?.tide ? h.tideH.toFixed(1) + " m" : "—"}</span></td>
+        <td>${wv != null ? wv.toFixed(1) + " m" : "—"}${f.wavePeriod?.[i] ? `<small> ${Math.round(f.wavePeriod[i])}s</small>` : ""}</td>
         <td><span class="cell ${h.level}" title="${esc(h.reason)}">${LEVELS[h.level].label}</span></td>
       </tr>`;
     }
+  }
+
+  const extremes = f && spot.links?.tide ? tideExtremes(spot, f, state.day) : [];
+  let sea = "";
+  if (f) {
+    const idx = hoursOfDay(f, state.day).map((x) => x.i);
+    const sstVals = idx.map((i) => f.sst?.[i]).filter((v) => v != null);
+    const waves = idx.filter((i) => { const hr = +f.time[i].slice(11, 13); return hr >= 8 && hr <= 20; })
+      .map((i) => f.wave?.[i]).filter((v) => v != null);
+    const parts = [];
+    if (extremes.length) {
+      parts.push(`<div class="tides">${extremes.map((e) => `<div class="tide ${e.pm ? "pm" : "bm"}">
+        <b>${e.pm ? "Pleine mer" : "Basse mer"}</b><span>${fmtTime(e.when)}</span><span>${e.h.toFixed(1)} m</span>
+        ${e.coef ? `<small>coef ≈ ${e.coef}</small>` : ""}</div>`).join("")}</div>`);
+    }
+    const facts = [];
+    if (sstVals.length) facts.push(`<div class="fact"><small>Température de l'eau</small><b>${Math.round(sstVals.reduce((a, b) => a + b) / sstVals.length)} °C</b></div>`);
+    if (waves.length) facts.push(`<div class="fact"><small>Vagues (8h–20h)</small><b>${Math.min(...waves).toFixed(1)} – ${Math.max(...waves).toFixed(1)} m</b></div>`);
+    if (facts.length) parts.push(`<div class="facts">${facts.join("")}</div>`);
+    if (parts.length) sea = `<div class="card"><h3>Marée et mer</h3>${parts.join("")}
+      ${extremes.length ? `<p class="note">Horaires et hauteurs estimés, calés sur maree.info (± 15 min, ± 0,2 m environ).</p>` : ""}</div>`;
   }
 
   const section = (title, html) => html ? `<div class="card"><h3>${title}</h3><div class="html">${sanitizeHtml(html)}</div></div>` : "";
@@ -538,15 +690,19 @@ function renderDetail(id) {
       ${hasCoords(spot) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a>` : ""}
       ${spot.links?.windguru ? `<a class="btn secondary" href="${esc(fixLink(spot.links.windguru))}" target="_blank" rel="noopener"><img src="icons/windguru.png" alt="" class="btn-logo">Windguru</a>` : ""}
       ${hasCoords(spot) ? `<button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
+      <button class="btn secondary" id="shareBtn">📤 Partager</button>
       ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
+
+    ${f ? `<div class="card"><h3>La journée</h3>${dayChart(spot, f, state.day, extremes)}</div>` : ""}
+    ${sea}
 
     <div class="card">
       <h3>Prévisions heure par heure</h3>
       ${f ? `<table class="hours">
-        <thead><tr><th>Heure</th><th>Vent nds<br><small>moy / raf.</small></th><th>Direction</th><th>Hauteur d'eau</th><th>Global</th></tr></thead>
+        <thead><tr><th>Heure</th><th>Vent nds<br><small>moy / raf.</small></th><th>Direction</th><th>Marée</th><th>Vagues</th><th>Global</th></tr></thead>
         <tbody>${rows}</tbody></table>
-        <p class="note">Hauteur d'eau estimée (niveau moyen + ${spot.z0} m). Vérifie sur maree.info avant d'y aller.</p>`
+        ${spot.links?.tide ? `<p class="note">Hauteur d'eau estimée${spot.tideShift != null ? ", calée sur maree.info" : ""}. Vérifie sur maree.info avant d'y aller.</p>` : ""}`
         : `<p class="note">Prévisions indisponibles.</p>`}
     </div>
 
@@ -576,6 +732,7 @@ function renderDetail(id) {
       `<div class="extra-link"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>${l.comment ? `<small>${esc(l.comment)}</small>` : ""}</div>`).join("")}</div>` : ""}
   `;
   $("#showOnMap")?.addEventListener("click", () => { state.mapFocus = spot.id; location.hash = "#/map"; });
+  $("#shareBtn").addEventListener("click", () => shareSpot(spot));
 }
 
 // ---------- Rendu : réglages ----------
@@ -594,7 +751,7 @@ function renderSettings() {
     <div class="card">
       <h3>Données</h3>
       <p class="note">${state.spots.length} spots · prévisions ${state.fetchedAt ? "du " + new Date(state.fetchedAt).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "non chargées"}.</p>
-      <p class="note">Vent : Open-Meteo. Hauteur d'eau : Open-Meteo Marine (estimation, à confirmer sur maree.info).</p>
+      <p class="note">Vent : Open-Meteo. Marée, vagues et température de l'eau : Open-Meteo Marine, avec des hauteurs d'eau calées sur maree.info (estimation à confirmer).</p>
       <button class="btn" id="forceRefresh">⟳ Recharger spots et prévisions</button>
     </div>
     <div class="card">

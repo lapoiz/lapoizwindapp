@@ -186,8 +186,14 @@ export function renderEditor(id) {
           <div>${field("lat", "Latitude", spot.lat, "number", `step="any"`)}</div>
           <div>${field("lng", "Longitude", spot.lng, "number", `step="any"`)}</div>
         </div>
-        ${field("z0", "Correction marée z0 (m)", spot.z0, "number", `step="0.1"`)}
-        <p class="note">Hauteur du niveau moyen au-dessus du zéro des cartes : environ 4,5 à 5,1 m en Manche, 0 en Méditerranée.</p>
+        ${field("z0", "Correction marée z0 (m)", spot.z0, "number", `step="0.01"`)}
+        <p class="note">Hauteur du niveau moyen au-dessus du zéro des cartes : environ 4,5 à 5,7 m en Manche, 0 en Méditerranée.</p>
+        <div class="row">
+          <div>${field("tideShift", "Décalage marée (min)", spot.tideShift, "number", `step="1"`)}</div>
+          <div>${field("tideScale", "Échelle marée", spot.tideScale, "number", `step="0.001"`)}</div>
+          <div>${field("tideUnit", "Unité de hauteur (m)", spot.tideUnit, "number", `step="0.01"`)}</div>
+        </div>
+        <p class="note">Ces valeurs sont calculées par l'outil de calage (tools/calibrate_tides.py). Laisse-les vides pour un nouveau spot.</p>
       </div>
 
       <div class="card"><h3>Orientations du vent</h3>
@@ -362,7 +368,7 @@ function readForm(form, spot, isNew) {
 
   const out = {
     ...spot, id, name, region: v("region") || null, regionCode: v("regionCode") || null, rating,
-    lat, lng, z0: num("z0") ?? 0,
+    lat, lng, z0: num("z0") ?? 0, tideShift: num("tideShift"), tideScale: num("tideScale"), tideUnit: num("tideUnit"),
     distKm: num("distKm"), distKmHighway: num("distKmHighway"), timeMin: num("timeMin"), toll: num("toll"),
     foil: form.elements.foil.checked, summerConstraint: form.elements.summerConstraint.checked,
     tide, links, extraLinks, dirs: [...spot.dirs],
@@ -418,7 +424,7 @@ export async function exportExcel() {
     "Windfinder", "Windguru", "Meteo France", "MeteoConsult", "AlloSurf", "Merteo", "Temp eau", "Webcam", "Balise",
     "Maree", "top", "OK", "warn", "KO", ...DIR_KEYS];
   for (let i = 1; i <= 4; i++) header.push(`URL${i}`, `Titre${i}`, `Commentaire${i}`);
-  header.push("Z0");
+  header.push("Z0", "TideShift", "TideScale", "TideUnit");
 
   const rows = ctx.state.spots.map((s) => {
     const l = s.links || {};
@@ -431,7 +437,7 @@ export async function exportExcel() {
       const x = s.extraLinks?.[i];
       row.push(x?.url ?? null, x?.title ?? null, x?.comment ?? null);
     }
-    row.push(s.z0);
+    row.push(s.z0, s.tideShift, s.tideScale, s.tideUnit);
     return row.map((c) => c ?? null);
   });
 
