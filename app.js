@@ -1,3 +1,6 @@
+import { gh } from "./github.js";
+import { initAdmin, renderAdmin, renderEditor } from "./admin.js";
+
 const CFG = window.APP_CONFIG;
 const DIR_LABELS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
 const LEVELS = {
@@ -106,6 +109,15 @@ function showBanner(msg) {
 // ---------- Données ----------
 
 async function loadSpots() {
+  // Connecté : lecture directe sur GitHub, pour voir ses modifications sans attendre la publication du site.
+  if (gh.loggedIn) {
+    try {
+      const { data } = await gh.readSpots();
+      state.spots = data.spots;
+      store.set("spots", data.spots);
+      return;
+    } catch { /* repli sur la version publiée */ }
+  }
   try {
     const res = await fetch(CFG.dataUrl, { cache: "no-cache" });
     if (!res.ok) throw new Error(res.status);
@@ -350,6 +362,7 @@ function renderList(favOnly = false) {
       </div>
     </div>
     <div class="count">${list.length} spot${list.length > 1 ? "s" : ""}${state.forecast ? "" : " · prévisions en cours de chargement…"}</div>
+    ${gh.loggedIn && !favOnly ? `<a class="btn secondary add-spot" href="#/new">➕ Ajouter un spot</a>` : ""}
     ${list.length ? list.map(spotCard).join("") : `<div class="empty">${favOnly ? "Aucun favori. Touche ☆ sur un spot pour l'ajouter." : "Aucun spot ne correspond."}</div>`}
     <div class="legend">
       <span><i style="background:var(--top)"></i>Top</span><span><i style="background:var(--ok)"></i>Bon</span>
@@ -517,6 +530,7 @@ function renderDetail(id) {
       ${hasCoords(spot) ? `<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${spot.lat},${spot.lng}" target="_blank" rel="noopener">🧭 Itinéraire</a>
       <a class="btn secondary" href="https://waze.com/ul?ll=${spot.lat},${spot.lng}&navigate=yes" target="_blank" rel="noopener">🚗 Waze</a>
       <button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
+      ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
 
     <div class="card">
@@ -576,6 +590,11 @@ function renderSettings() {
       <button class="btn" id="forceRefresh">⟳ Recharger spots et prévisions</button>
     </div>
     <div class="card">
+      <h3>Administration</h3>
+      <p class="note">${gh.loggedIn ? `Connecté en tant que <b>${esc(gh.user)}</b>.` : "Réservé à l'administrateur : ajouter, modifier ou supprimer des spots."}</p>
+      <a class="btn secondary" href="#/admin">${gh.loggedIn ? "⚙️ Gérer les spots" : "🔐 Se connecter"}</a>
+    </div>
+    <div class="card">
       <h3>Installer l'app</h3>
       <p class="note">Sur Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
     </div>`;
@@ -598,16 +617,18 @@ function render() {
   view.classList.remove("map-mode");
   const hash = location.hash || "#/";
   const [, route, param] = hash.split("/");
-  const tab = route === "map" ? "map" : route === "favorites" ? "favorites" : route === "settings" ? "settings" : route === "spot" ? "" : "list";
+  const tab = route === "map" ? "map" : route === "favorites" ? "favorites" : ["settings", "admin", "edit", "new"].includes(route) ? "settings" : route === "spot" ? "" : "list";
   document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
-  $("#backBtn").hidden = route !== "spot";
+  $("#backBtn").hidden = !["spot", "edit", "new", "admin"].includes(route);
   $("#title").textContent = "LaPoizWindApp";
-  $("#days").hidden = route === "settings";
+  $("#days").hidden = ["settings", "admin", "edit", "new"].includes(route);
   renderDays();
 
   if (route === "map") renderMap();
   else if (route === "favorites") renderList(true);
   else if (route === "settings") renderSettings();
+  else if (route === "admin") renderAdmin();
+  else if (route === "edit" || route === "new") { renderEditor(route === "edit" ? decodeURIComponent(param || "") : null); view.scrollTop = 0; }
   else if (route === "spot") { renderDetail(decodeURIComponent(param || "")); view.scrollTop = 0; }
   else renderList(false);
 }
@@ -617,6 +638,16 @@ $("#backBtn").addEventListener("click", () => (history.length > 1 ? history.back
 $("#refreshBtn").addEventListener("click", async () => { await loadForecast(true); render(); });
 
 async function init() {
+  initAdmin({
+    state, view, esc, $, showBanner,
+    setTitle: (t) => { $("#title").textContent = t; },
+    reload: async () => { await loadSpots(); location.hash = "#/admin"; render(); loadForecast().then(render); },
+    afterSave: async (data) => {
+      state.spots = data.spots;
+      store.set("spots", data.spots);
+      loadForecast().then(render);
+    },
+  });
   await loadSpots();
   render();
   await loadForecast();

@@ -7,4 +7,6 @@ window.APP_CONFIG = {
   windMax: 40,
   // Durée de validité du cache des prévisions (minutes).
   forecastTtlMinutes: 60,
+  // Dépôt GitHub où l'administration enregistre les spots.
+  github: { owner: "lapoiz", repo: "lapoizwindapp", branch: "main", path: "data/spots.json" },
 };

@@ -17,6 +17,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
 body { display: flex; flex-direction: column; overscroll-behavior-y: contain; }
 a { color: var(--accent); }
@@ -146,6 +147,23 @@ main.map-mode { padding: 0; position: relative; overflow: hidden; margin-bottom:
 .leaflet-popup-content a.btn { color: #fff; min-width: 0; padding: 8px; margin-top: 6px; }
 
 .settings label { display: block; margin: 10px 0 4px; color: var(--muted); font-size: .9rem; }
+.settings textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #2b4d6c;
+  background: var(--card2); color: var(--text); font: inherit; font-size: .95rem; resize: vertical;
+}
+.settings input { background: var(--card2); }
+.settings input[readonly] { opacity: .6; }
+.settings label.check { display: flex; align-items: center; gap: 10px; color: var(--text); font-size: 1rem; margin: 12px 0; }
+.settings label.check input { width: 22px; height: 22px; }
+.error { background: #5a1d1d; color: #ffc9c9; padding: 10px 12px; border-radius: 10px; }
+.edit-map { height: 240px; border-radius: 10px; margin-bottom: 6px; }
+.rose-edit { width: 220px; max-width: 100%; display: block; margin: 0 auto; touch-action: manipulation; }
+.extra-row { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid #1f3d58; }
+.btn.small { padding: 8px; min-width: 0; font-size: .85rem; }
+.btn.danger { background: #8b1e1e; width: 100%; margin-top: 4px; }
+.sticky-actions { position: sticky; bottom: 70px; background: var(--bg); padding: 8px 0; z-index: 500; }
+.add-spot { display: flex; margin-bottom: 10px; }
+.card ol { padding-left: 20px; line-height: 1.6; }
 .note { color: var(--muted); font-size: .85rem; }
 .empty { text-align: center; color: var(--muted); padding: 40px 10px; }
 
