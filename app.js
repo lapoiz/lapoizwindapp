@@ -265,11 +265,13 @@ function daySummary(spot, date) {
       start = null;
     }
   });
-  const maxSpeed = Math.max(...hours.map((h) => h.speed ?? 0));
+  const speeds = hours.map((h) => h.speed).filter((v) => v != null);
+  const maxSpeed = speeds.length ? Math.max(...speeds) : 0;
+  const minSpeed = speeds.length ? Math.min(...speeds) : 0;
   let level = best.level;
   if (LEVELS[level].rank === 0) level = hours.some((h) => h.level === "ko") ? "ko" : "nowind";
   return {
-    level, hours, good, maxSpeed,
+    level, hours, good, maxSpeed, minSpeed,
     window: window && LEVELS[best.level].rank >= 1 ? `${hours[window[0]].hour}h–${hours[window[1]].hour + 1}h` : null,
   };
 }
@@ -334,7 +336,7 @@ function spotCard({ spot, sum, dist }) {
   const info = [spot.region, stars(spot.rating), dist != null ? `${Math.round(dist)} km` : spot.timeMin ? `${fmtDuration(spot.timeMin)} de Paris` : ""]
     .filter(Boolean).join(" · ");
   const details = sum.level === "none" ? "" :
-    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span>💨 max ${Math.round(sum.maxSpeed)} nds</span>`;
+    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span title="Vent moyen en journée">💨 min ${Math.round(sum.minSpeed)} · max ${Math.round(sum.maxSpeed)} nds</span>`;
   return `<a class="spot lvl-${sum.level}" href="#/spot/${encodeURIComponent(spot.id)}">
     <div class="spot-head">
       <h2>${esc(spot.name)}</h2>
