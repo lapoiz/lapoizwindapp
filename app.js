@@ -652,7 +652,19 @@ async function init() {
   render();
   await loadForecast();
   render();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // Nouvelle version installée : on recharge une fois (sauf à la toute première installation).
+      if (!hadController || reloading || location.hash.startsWith("#/edit") || location.hash === "#/new") return;
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").then((reg) => {
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+    }).catch(() => {});
+  }
 }
 
 init();

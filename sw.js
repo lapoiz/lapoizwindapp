@@ -1,4 +1,5 @@
-const CACHE = "lapoizwind-v3";
+const CACHE = "lapoizwind-v4";
+const TILES = "lapoizwind-tiles";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "admin.js", "github.js", "config.js", "manifest.webmanifest",
   "data/spots.json",
@@ -9,13 +10,16 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // "reload" : ne pas reprendre une copie périmée du cache HTTP du navigateur.
+  e.waitUntil(caches.open(CACHE)
+    .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== TILES).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -31,7 +35,7 @@ self.addEventListener("fetch", (e) => {
   // Tuiles de carte : cache au fil de l'eau pour consultation hors ligne.
   if (url.hostname.endsWith("tile.openstreetmap.org")) {
     e.respondWith(
-      caches.open(CACHE + "-tiles").then(async (c) => {
+      caches.open(TILES).then(async (c) => {
         const hit = await c.match(req);
         if (hit) return hit;
         const res = await fetch(req);
@@ -42,10 +46,10 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Fichiers de l'app et données : réseau d'abord, cache en secours.
-  if (url.origin === self.location.origin || url.hostname.endsWith("googleusercontent.com") || url.hostname === "script.google.com") {
+  // Fichiers de l'app et données : réseau d'abord (revalidé auprès du serveur), cache en secours.
+  if (url.origin === self.location.origin) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-cache" })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
