@@ -1,5 +1,6 @@
 import { gh } from "./github.js";
 import { initAdmin, renderAdmin, renderEditor } from "./admin.js";
+import { initProfile, renderProfile } from "./profile.js";
 import * as Logic from "./logic.js";
 
 const { DIR_LABELS, LEVELS, DIR_SCORE, hasCoords, localDateStr, tideHeightAt, tideExtremes, hoursOfDay, weather, sailFor } = Logic;
@@ -27,6 +28,7 @@ const state = {
   position: null,
   filters: { q: "", region: "", navigable: false, foil: false, sort: "best" },
   map: null,
+  detailTab: store.get("detailTab", "forecast"),
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -689,7 +691,7 @@ function renderDetail(id) {
       const wxh = weather(f.code?.[i], f.isDay?.[i]);
       rows += `<tr class="${night ? "night" : ""}">
         <td>${hour}h${wxh || f.temp?.[i] != null ? `<br><small class="wx-small" title="${wxh?.label || ""}">${wxh?.icon || ""} ${f.temp?.[i] != null ? Math.round(f.temp[i]) + "°" : ""}</small>` : ""}</td>
-        <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small>${h.sail && LEVELS[h.level].rank >= 1 ? `<br><small class="sail" title="Aile conseillée">🪁 ${sailText(h.sail)}</small>` : ""}</td>
+        <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small>${h.sail && LEVELS[h.level].rank >= 1 ? `<br><small class="sail" title="Aile conseillée${h.sail.kite ? esc(` : ${[h.sail.kite.brand, h.sail.kite.model, h.sail.kite.year].filter(Boolean).join(" ")} (${h.sail.kite.windMin}–${h.sail.kite.windMax} nds)`) : ""}">🪁 ${sailText(h.sail)}</small>` : ""}</td>
         <td><span class="cell ${h.dirLevel}">${arrow(h.dir)} ${DIR_LABELS[h.sector]}</span></td>
         <td><span class="cell ${h.tide}">${h.tideH != null && spot.links?.tide ? h.tideH.toFixed(1) + " m" : "—"}</span></td>
         <td>${wv != null ? wv.toFixed(1) + " m" : "—"}${f.wavePeriod?.[i] ? `<small> ${Math.round(f.wavePeriod[i])}s</small>` : ""}</td>
@@ -754,6 +756,12 @@ function renderDetail(id) {
       ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
 
+    <div class="detail-tabs" role="tablist">
+      <button role="tab" data-dtab="forecast" class="${state.detailTab === "forecast" ? "active" : ""}">📈 Prévisions</button>
+      <button role="tab" data-dtab="spot" class="${state.detailTab === "spot" ? "active" : ""}">📍 Le spot</button>
+    </div>
+
+    <div class="dtab-panel" data-panel="forecast" ${state.detailTab === "forecast" ? "" : "hidden"}>
     ${f ? `<div class="card"><h3>La journée</h3>${dayChart(spot, f, state.day, extremes)}</div>` : ""}
     ${sea}
     ${hasCoords(spot) ? `<div class="card"><h3>📡 Vent mesuré maintenant</h3><div id="live"><p class="note">Recherche des balises proches…</p></div></div>` : ""}
@@ -766,7 +774,9 @@ function renderDetail(id) {
         ${spot.links?.tide ? `<p class="note">Hauteur d'eau estimée${spot.tideShift != null ? ", calée sur maree.info" : ""}. Vérifie sur maree.info avant d'y aller.</p>` : ""}`
         : `<p class="note">Prévisions indisponibles.</p>`}
     </div>
+    </div>
 
+    <div class="dtab-panel" data-panel="spot" ${state.detailTab === "spot" ? "" : "hidden"}>
     <div class="card">
       <h3>Infos pratiques</h3>
       <div class="facts">
@@ -791,7 +801,14 @@ function renderDetail(id) {
     ${links ? `<div class="card"><h3>Liens météo</h3><div class="links">${links}</div></div>` : ""}
     ${spot.extraLinks?.length ? `<div class="card"><h3>Pour aller plus loin</h3>${spot.extraLinks.map((l) =>
       `<div class="extra-link"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>${l.comment ? `<small>${esc(l.comment)}</small>` : ""}</div>`).join("")}</div>` : ""}
+    </div>
   `;
+  view.querySelectorAll("[data-dtab]").forEach((b) => b.addEventListener("click", () => {
+    state.detailTab = b.dataset.dtab;
+    store.set("detailTab", state.detailTab);
+    view.querySelectorAll("[data-dtab]").forEach((x) => x.classList.toggle("active", x === b));
+    view.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== state.detailTab; });
+  }));
   $("#showOnMap")?.addEventListener("click", () => { state.mapFocus = spot.id; location.hash = "#/map"; });
   $("#shareBtn").addEventListener("click", () => shareSpot(spot));
   renderLive(spot);
@@ -802,20 +819,10 @@ function renderDetail(id) {
 function renderSettings() {
   const s = state.settings;
   view.innerHTML = `
-    <div class="card settings">
-      <h3>👤 Mon profil</h3>
-      <label for="homeQ">Point de départ (pour les distances et temps de trajet)</label>
-      <div class="row">
-        <input id="homeQ" type="search" placeholder="Ville ou adresse" value="${esc(s.home?.name || "")}">
-        <button class="btn secondary small" id="homeSearch" style="flex:0 0 auto">🔍</button>
-      </div>
-      <button class="btn secondary" id="homeGps" style="margin-top:8px">📍 Utiliser ma position actuelle</button>
-      <p class="note" id="homeNote">Actuellement : <b>${esc(homeName())}</b>${isParisDefault() ? " (temps de trajet et péages de l'Excel)" : " (temps de trajet calculés par OSRM)"}.</p>
-      <div class="row">
-        <div><label for="weight">Mon poids (kg)</label><input id="weight" type="number" min="30" max="150" value="${s.weight ?? ""}"></div>
-        <div><label for="sails">Mes ailes (m²)</label><input id="sails" type="text" inputmode="decimal" value="${esc((s.sails || []).join(", "))}" placeholder="6, 9, 12"></div>
-      </div>
-      <p class="note">L'aile conseillée est estimée par la règle « surface ≈ 2,2 × poids / vent (nœuds) », puis arrondie à l'aile la plus proche dans ta liste. « 12+ » signifie que tu seras sous-toilé, « 6− » surtoilé.</p>
+    <div class="card">
+      <h3>👤 Profil et ailes</h3>
+      <p class="note">Point de départ : <b>${esc(homeName())}</b> · poids : <b>${s.weight ?? "—"} kg</b> · ${(s.kites || []).length} aile(s) enregistrée(s).</p>
+      <a class="btn secondary" href="#/profile">Ouvrir mon profil</a>
     </div>
     <div class="card settings">
       <h3>Plage de vent navigable</h3>
@@ -850,38 +857,6 @@ function renderSettings() {
   };
   $("#wmin").addEventListener("change", saveWind);
   $("#wmax").addEventListener("change", saveWind);
-  $("#weight").addEventListener("change", (e) => {
-    const w = Number(e.target.value);
-    if (w > 0) { state.settings = { ...state.settings, weight: w }; persist(); }
-  });
-  $("#sails").addEventListener("change", (e) => {
-    const sails = e.target.value.split(/[;,\s]+/).map((x) => Number(x.replace(",", "."))).filter((x) => x > 0).sort((a, b) => a - b);
-    if (sails.length) { state.settings = { ...state.settings, sails }; persist(); e.target.value = sails.join(", "); }
-  });
-  const setHome = async (home) => {
-    state.settings = { ...state.settings, home };
-    persist();
-    $("#homeNote").textContent = "Calcul des temps de trajet…";
-    await loadTravel();
-    renderSettings();
-  };
-  const search = async () => {
-    const q = $("#homeQ").value.trim();
-    if (!q) return;
-    $("#homeNote").textContent = "Recherche…";
-    try {
-      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=fr&countrycodes=fr,be,ch,lu&q=${encodeURIComponent(q)}`);
-      const [hit] = await r.json();
-      if (!hit) { $("#homeNote").textContent = "Lieu introuvable."; return; }
-      await setHome({ name: hit.name || q, lat: Number(hit.lat), lng: Number(hit.lon) });
-    } catch { $("#homeNote").textContent = "Recherche impossible (connexion ?)."; }
-  };
-  $("#homeSearch").addEventListener("click", search);
-  $("#homeQ").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
-  $("#homeGps").addEventListener("click", async () => {
-    await locate();
-    if (state.position) await setHome({ name: "ma position", ...state.position });
-  });
   $("#forceRefresh").addEventListener("click", async () => { await loadSpots(); await loadForecast(true); render(); });
 }
 
@@ -893,16 +868,17 @@ function render() {
   const hash = location.hash || "#/";
   const [, route, param, param2] = hash.split("/");
   if (route === "spot" && /^\d{4}-\d\d-\d\d$/.test(param2 || "")) { state.day = param2; state.dayChosen = true; }
-  const tab = route === "map" ? "map" : route === "week" ? "week" : route === "favorites" ? "favorites" : ["settings", "admin", "edit", "new"].includes(route) ? "settings" : route === "spot" ? "" : "list";
+  const tab = route === "map" ? "map" : route === "week" ? "week" : route === "favorites" ? "favorites" : route === "profile" ? "profile" : ["settings", "admin", "edit", "new"].includes(route) ? "settings" : route === "spot" ? "" : "list";
   document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
   $("#backBtn").hidden = !["spot", "edit", "new", "admin"].includes(route);
   $("#title").textContent = "LaPoizWindApp";
-  $("#days").hidden = ["settings", "admin", "edit", "new", "week"].includes(route);
+  $("#days").hidden = ["settings", "profile", "admin", "edit", "new", "week"].includes(route);
   renderDays();
 
   if (route === "map") renderMap();
   else if (route === "week") renderWeek();
   else if (route === "favorites") renderList(true);
+  else if (route === "profile") renderProfile();
   else if (route === "settings") renderSettings();
   else if (route === "admin") renderAdmin();
   else if (route === "edit" || route === "new") { renderEditor(route === "edit" ? decodeURIComponent(param || "") : null); view.scrollTop = 0; }
@@ -915,6 +891,7 @@ $("#backBtn").addEventListener("click", () => (history.length > 1 ? history.back
 $("#refreshBtn").addEventListener("click", async () => { await loadForecast(true); render(); });
 
 async function init() {
+  initProfile({ state, view, esc, $, store, loadTravel, locate, homeName, isParisDefault });
   initAdmin({
     state, view, esc, $, showBanner,
     setTitle: (t) => { $("#title").textContent = t; },

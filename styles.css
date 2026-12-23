@@ -119,6 +119,24 @@ main { flex: 1; overflow-y: auto; padding: 12px 12px 90px; }
 .fact b { display: block; font-size: 1.05rem; }
 .fact small { color: var(--muted); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.detail-tabs { display: flex; gap: 4px; background: #0e2740; border-radius: 12px; padding: 4px; margin-bottom: 12px; }
+.detail-tabs button {
+  flex: 1; border: 0; background: transparent; color: var(--muted); border-radius: 9px;
+  padding: 9px 6px; cursor: pointer; font-weight: 600;
+}
+.detail-tabs button.active { background: var(--accent); color: #fff; }
+.kites { display: grid; gap: 8px; }
+.kite { display: flex; align-items: center; gap: 10px; background: var(--card2); border-radius: 10px; padding: 8px; }
+.kite-size {
+  flex: 0 0 52px; height: 52px; border-radius: 50%; border: 3px solid var(--accent);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; line-height: 1;
+}
+.kite-size small { font-size: .65rem; font-weight: 400; color: var(--muted); }
+.kite-info { flex: 1; min-width: 0; }
+.kite-info b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kite-info small { color: var(--muted); }
+.icon-btn.small { min-width: 36px; height: 36px; font-size: 1rem; }
+.kite-form { margin-top: 10px; border-top: 1px solid #1f3d58; padding-top: 4px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1;
   background: var(--accent); color: #fff; border: 0; border-radius: 12px; padding: 12px; text-decoration: none;

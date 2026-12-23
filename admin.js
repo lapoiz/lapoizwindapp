@@ -174,7 +174,7 @@ async function renderAlerts() {
       daysAhead: Number(ctx.$("#alDays").value) || 3,
       settings: {
         windMin: state.settings.windMin, windMax: state.settings.windMax,
-        weight: state.settings.weight, sails: state.settings.sails,
+        weight: state.settings.weight, sails: state.settings.sails, kites: state.settings.kites || [],
       },
     };
     if (data.enabled && !data.spots.length) return err("Choisis au moins un spot.");

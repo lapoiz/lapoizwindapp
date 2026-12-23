@@ -130,10 +130,24 @@ export function agreement(f, i) {
   return "low";
 }
 
-// Taille d'aile conseillée : surface idéale ≈ 2,2 × poids (kg) / vent (nœuds).
+// Aile conseillée. Avec un quiver détaillé : l'aile dont la plage de vent contient le vent
+// (la plus centrée si plusieurs). Sinon : surface idéale ≈ 2,2 × poids (kg) / vent (nœuds).
 export function sailFor(speed, settings) {
+  if (!speed) return null;
+  const kites = (settings.kites || []).filter((k) => k.size > 0 && Number.isFinite(k.windMin) && k.windMax > k.windMin);
+  if (kites.length) {
+    const center = (k) => (k.windMin + k.windMax) / 2;
+    const inRange = kites.filter((k) => speed >= k.windMin && speed <= k.windMax);
+    if (inRange.length) {
+      const kite = inRange.reduce((b, k) => (Math.abs(center(k) - speed) < Math.abs(center(b) - speed) ? k : b));
+      return { size: kite.size, kite, note: "" };
+    }
+    const dist = (k) => (speed < k.windMin ? k.windMin - speed : speed - k.windMax);
+    const kite = kites.reduce((b, k) => (dist(k) < dist(b) || (dist(k) === dist(b) && (speed < k.windMin ? k.size > b.size : k.size < b.size)) ? k : b));
+    return { size: kite.size, kite, note: speed < kite.windMin ? "under" : "over" };
+  }
   const sails = [...(settings.sails || [])].sort((a, b) => a - b);
-  if (!speed || !sails.length || !settings.weight) return null;
+  if (!sails.length || !settings.weight) return null;
   const ideal = (2.2 * settings.weight) / speed;
   const size = sails.reduce((best, s) => (Math.abs(s - ideal) < Math.abs(best - ideal) ? s : best), sails[0]);
   let note = "";
