@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+    <clipPath id="onSand"><path d="M-60 232 C 64 242 142 288 198 352 S 304 478 334 572 L -60 572 Z"/></clipPath>
+    <clipPath id="onSea"><path fill-rule="evenodd" clip-rule="evenodd" d="M-60 -60 H572 V572 H-60 Z M-60 232 C 64 242 142 288 198 352 S 304 478 334 572 L -60 572 Z"/></clipPath>
+    <linearGradient id="sea" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a5fa8"/><stop offset=".55" stop-color="#1590d6"/><stop offset="1" stop-color="#3cc4e8"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7dfae"/><stop offset="1" stop-color="#ecc985"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect x="-60" y="-60" width="632" height="632" fill="url(#sea)"/>
+    <path d="M-60 196 C 80 208 160 256 222 328 S 344 460 384 572 L -60 572 Z" fill="#9fe3f0" opacity=".55"/>
+    <path d="M-60 232 C 64 242 142 288 198 352 S 304 478 334 572 L -60 572 Z" fill="url(#sand)"/>
+    <path d="M-60 232 C 64 242 142 288 198 352 S 304 478 334 572" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-60 254 C 44 264 122 308 174 368 S 274 486 304 572" fill="none" stroke="#d9b36b" stroke-width="6" opacity=".6"/>
+    <g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".55">
+      <path d="M300 300 q 18 -14 36 0 t 36 0"/>
+      <path d="M360 390 q 18 -14 36 0 t 36 0"/>
+      <path d="M250 214 q 16 -12 32 0 t 32 0"/>
+    </g>
+    
+    <g transform="translate(0.0 0.0) scale(1.0)">
+      <g stroke="#fff" stroke-width="10" opacity=".9">
+        <line x1="150" y1="170" x2="318" y2="352"/>
+        <line x1="338" y1="128" x2="322" y2="352"/>
+      </g>
+      <path d="M138 178 C 170 92 270 62 350 118 C 300 104 220 112 166 176 Z" fill="#ff5a3c" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M200 128 L 214 150 M 262 98 L 266 124 M 316 104 L 304 124" stroke="#c7361d" stroke-width="5" stroke-linecap="round"/>
+      <path d="M296 372 C 316 362 346 360 368 366" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <rect x="300" y="350" width="52" height="14" rx="7" fill="#ffd23f" transform="rotate(-12 326 357)"/>
+      <circle cx="324" cy="336" r="11" fill="#0b2a44"/>
+    </g>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
-const CACHE = "lapoizwind-v9";
+const CACHE = "lapoizwind-v10";
 const TILES = "lapoizwind-tiles";
 const SHELL = [
   "./", "index.html", "styles.css", "app.js", "logic.js", "admin.js", "profile.js", "github.js", "config.js", "manifest.webmanifest",
   "data/spots.json",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/windguru.png",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/windguru.png", "icons/spot.svg",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",
   "vendor/leaflet/images/marker-icon.png", "vendor/leaflet/images/marker-shadow.png",
   "vendor/leaflet/images/layers.png",
