@@ -64,26 +64,40 @@ export const gh = {
   },
 
   async readSpots() {
-    const { owner, repo, branch, path } = cfg();
+    const { path } = cfg();
+    const r = await this.readJson(path);
+    if (!r) throw new Error("Fichier des spots introuvable.");
+    return r;
+  },
+
+  // Lit un fichier JSON du dépôt ; null s'il n'existe pas encore.
+  async readJson(path) {
+    const { owner, repo, branch } = cfg();
     const res = await fetch(`${API}/repos/${owner}/${repo}/contents/${path}?ref=${branch}`, {
       headers: headers(), cache: "no-store",
     });
+    if (res.status === 404) return null;
     if (!res.ok) throw await apiError(res);
     const file = await res.json();
     return { data: JSON.parse(b64decode(file.content)), sha: file.sha };
   },
 
-  // Relit la version en ligne, applique la modification puis enregistre (évite d'écraser un changement récent).
-  async update(mutate, message) {
-    const { owner, repo, branch, path } = cfg();
-    const { data, sha } = await this.readSpots();
-    mutate(data);
+  async writeJson(path, data, sha, message) {
+    const { owner, repo, branch } = cfg();
     const res = await fetch(`${API}/repos/${owner}/${repo}/contents/${path}`, {
       method: "PUT",
       headers: { ...headers(), "Content-Type": "application/json" },
-      body: JSON.stringify({ message, branch, sha, content: b64encode(JSON.stringify(data, null, 1) + "\n") }),
+      body: JSON.stringify({ message, branch, ...(sha ? { sha } : {}), content: b64encode(JSON.stringify(data, null, 1) + "\n") }),
     });
     if (!res.ok) throw await apiError(res);
+  },
+
+  // Relit la version en ligne, applique la modification puis enregistre (évite d'écraser un changement récent).
+  async update(mutate, message) {
+    const { path } = cfg();
+    const { data, sha } = await this.readSpots();
+    mutate(data);
+    await this.writeJson(path, data, sha, message);
     return data;
   },
 };

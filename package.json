@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Permet au script d'alertes (Node) d'importer logic.js comme module ES."
+}

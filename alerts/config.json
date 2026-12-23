@@ -1,0 +1,10 @@
+{
+ "enabled": false,
+ "topic": "",
+ "email": "",
+ "spots": [],
+ "minLevel": "ok",
+ "minHours": 2,
+ "daysAhead": 3,
+ "settings": { "windMin": 13, "windMax": 40, "weight": 75, "sails": [6, 9, 12] }
+}

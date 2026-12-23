@@ -41,9 +41,11 @@ export function renderAdmin() {
         <p class="note">Pour modifier ou supprimer un spot, ouvre sa fiche et touche « ✏️ Modifier ».
           Les changements sont visibles par tous d'ici 1 à 2 minutes.</p>
         <button class="btn secondary" id="logoutBtn">Se déconnecter</button>
-      </div>`;
+      </div>
+      <div class="card settings" id="alertsCard"><h3>🔔 Alertes</h3><p class="note">Chargement…</p></div>`;
     ctx.$("#logoutBtn").addEventListener("click", () => { gh.logout(); ctx.reload(); });
     ctx.$("#exportBtn").addEventListener("click", exportExcel);
+    renderAlerts();
     return;
   }
   const { owner, repo } = window.APP_CONFIG.github;
@@ -80,6 +82,115 @@ export function renderAdmin() {
       err.textContent = ex.message;
       btn.disabled = false;
       btn.textContent = "Se connecter";
+    }
+  });
+}
+
+// ---------- Alertes (alerts/config.json, lu par la tâche planifiée GitHub) ----------
+
+const ALERTS_PATH = "alerts/config.json";
+const randomTopic = () => "lapoizwind-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => (b % 36).toString(36)).join("");
+
+async function renderAlerts() {
+  const card = ctx.$("#alertsCard");
+  let file;
+  try {
+    file = await gh.readJson(ALERTS_PATH);
+  } catch (ex) {
+    if (card.isConnected) card.innerHTML = `<h3>🔔 Alertes</h3><p class="error">${esc(ex.message)}</p>`;
+    return;
+  }
+  // L'écran a pu être redessiné pendant le chargement.
+  if (!card.isConnected) return;
+  const { state } = ctx;
+  const cfg = {
+    enabled: false, topic: "", email: "", spots: [], minLevel: "ok", minHours: 2, daysAhead: 3,
+    ...(file?.data || {}),
+  };
+  if (!cfg.topic) cfg.topic = randomTopic();
+  if (!cfg.spots.length) cfg.spots = [...state.favorites];
+  const { owner, repo } = window.APP_CONFIG.github;
+  const spots = [...state.spots].sort((a, b) => a.name.localeCompare(b.name, "fr"));
+
+  card.innerHTML = `
+    <h3>🔔 Alertes</h3>
+    <p class="note">Deux fois par jour (vers 7h pour la journée, vers 18h pour les jours suivants), une tâche automatique vérifie les prévisions
+      de tes spots suivis et t'envoie une notification s'ils deviennent navigables.</p>
+    <label class="check"><input type="checkbox" id="alEnabled" ${cfg.enabled ? "checked" : ""}> Activer les alertes</label>
+
+    <label for="alTopic">Sujet ntfy (ton canal privé de notifications)</label>
+    <div class="row"><input id="alTopic" value="${esc(cfg.topic)}"><button type="button" class="btn secondary small" id="alCopy" style="flex:0 0 auto">📋</button></div>
+    <ol class="note">
+      <li>Installe l'app gratuite <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">ntfy</a> sur ton téléphone.</li>
+      <li>Dans ntfy, touche « + » et abonne-toi au sujet ci-dessus (serveur ntfy.sh).</li>
+      <li>Touche « Envoyer un test » ci-dessous pour vérifier.</li>
+    </ol>
+    <label for="alEmail">Recevoir aussi par e-mail (facultatif)</label>
+    <input id="alEmail" type="email" value="${esc(cfg.email || "")}" placeholder="toi@exemple.fr">
+
+    <label>Spots suivis</label>
+    <div class="spot-checks">${spots.map((s) => `<label class="check"><input type="checkbox" name="alSpot" value="${esc(s.id)}" ${cfg.spots.includes(s.id) ? "checked" : ""}> ${esc(s.name)}</label>`).join("")}</div>
+
+    <div class="row">
+      <div><label for="alLevel">Niveau minimum</label><select id="alLevel">
+        <option value="ok" ${cfg.minLevel === "ok" ? "selected" : ""}>Bon</option>
+        <option value="top" ${cfg.minLevel === "top" ? "selected" : ""}>Top</option></select></div>
+      <div><label for="alHours">Heures mini</label><input id="alHours" type="number" min="1" max="12" value="${cfg.minHours}"></div>
+      <div><label for="alDays">Jours à l'avance</label><input id="alDays" type="number" min="1" max="6" value="${cfg.daysAhead}"></div>
+    </div>
+    <p class="note">La plage de vent (${state.settings.windMin}–${state.settings.windMax} nds), ton poids et tes ailes sont repris de tes réglages au moment de l'enregistrement.</p>
+    <p class="error" id="alError" hidden></p>
+    <div class="actions">
+      <button type="button" class="btn" id="alSave">💾 Enregistrer les alertes</button>
+      <button type="button" class="btn secondary" id="alTest">🔔 Envoyer un test</button>
+    </div>
+    <p class="note">Pour lancer une vérification tout de suite : <a href="https://github.com/${owner}/${repo}/actions/workflows/alerts.yml" target="_blank" rel="noopener">GitHub › Actions › Alertes kite</a> › « Run workflow ».</p>`;
+
+  const err = (m) => { const e = ctx.$("#alError"); e.hidden = !m; e.textContent = m || ""; };
+  ctx.$("#alCopy").addEventListener("click", () => navigator.clipboard?.writeText(ctx.$("#alTopic").value.trim()).then(() => ctx.showBanner("Sujet copié.")));
+  ctx.$("#alTest").addEventListener("click", async () => {
+    const topic = ctx.$("#alTopic").value.trim();
+    if (!topic) return err("Indique un sujet ntfy.");
+    try {
+      const r = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}?title=${encodeURIComponent("🪁 Test LaPoizWindApp")}&tags=kite`, {
+        method: "POST", body: "Les alertes kite arriveront ici.",
+      });
+      if (!r.ok) throw new Error(r.status);
+      ctx.showBanner("🔔 Notification de test envoyée.");
+      setTimeout(() => ctx.showBanner(""), 4000);
+    } catch { err("Envoi impossible (connexion ?)."); }
+  });
+  ctx.$("#alSave").addEventListener("click", async (e) => {
+    err("");
+    const topic = ctx.$("#alTopic").value.trim();
+    if (!/^[A-Za-z0-9_-]{6,64}$/.test(topic)) return err("Le sujet doit faire 6 à 64 caractères (lettres, chiffres, - ou _).");
+    const data = {
+      enabled: ctx.$("#alEnabled").checked,
+      topic,
+      email: ctx.$("#alEmail").value.trim(),
+      spots: [...card.querySelectorAll("[name=alSpot]:checked")].map((c) => c.value),
+      minLevel: ctx.$("#alLevel").value,
+      minHours: Number(ctx.$("#alHours").value) || 2,
+      daysAhead: Number(ctx.$("#alDays").value) || 3,
+      settings: {
+        windMin: state.settings.windMin, windMax: state.settings.windMax,
+        weight: state.settings.weight, sails: state.settings.sails,
+      },
+    };
+    if (data.enabled && !data.spots.length) return err("Choisis au moins un spot.");
+    const btn = e.target;
+    btn.disabled = true;
+    btn.textContent = "Enregistrement…";
+    try {
+      const current = await gh.readJson(ALERTS_PATH);
+      await gh.writeJson(ALERTS_PATH, data, current?.sha, "Réglage des alertes");
+      ctx.showBanner("✅ Alertes enregistrées.");
+      setTimeout(() => ctx.showBanner(""), 4000);
+    } catch (ex) {
+      err(ex.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "💾 Enregistrer les alertes";
     }
   });
 }

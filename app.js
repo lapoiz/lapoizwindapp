@@ -1,19 +1,12 @@
 import { gh } from "./github.js";
 import { initAdmin, renderAdmin, renderEditor } from "./admin.js";
+import * as Logic from "./logic.js";
 
+const { DIR_LABELS, LEVELS, DIR_SCORE, hasCoords, localDateStr, tideHeightAt, tideExtremes, hoursOfDay, weather, sailFor } = Logic;
 const CFG = window.APP_CONFIG;
-const DIR_LABELS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"];
-const LEVELS = {
-  top: { label: "Top", rank: 3 },
-  ok: { label: "Bon", rank: 2 },
-  warn: { label: "Moyen", rank: 1 },
-  nowind: { label: "Pas assez de vent", rank: 0 },
-  ko: { label: "Impossible", rank: 0 },
-  none: { label: "Pas de données", rank: -1 },
-};
 const TIDE_LABELS = { top: "Top", ok: "OK", warn: "Attention", ko: "KO", none: "—" };
-const DIR_SCORE = { "-1": "ko", 0: "warn", 1: "ok", 2: "top" };
 const DIR_NAMES = { "-1": "Impossible", 0: "Déconseillé", 1: "OK", 2: "Top" };
+const DEFAULT_PROFILE = { home: { name: "Paris", lat: 48.8566, lng: 2.3522 }, weight: 75, sails: [6, 9, 12] };
 
 const store = {
   get(key, fallback) {
@@ -28,7 +21,7 @@ const state = {
   spots: [],
   forecast: null,
   fetchedAt: null,
-  settings: { windMin: CFG.windMin, windMax: CFG.windMax, ...store.get("settings", {}) },
+  settings: { windMin: CFG.windMin, windMax: CFG.windMax, ...DEFAULT_PROFILE, ...store.get("settings", {}) },
   favorites: new Set(store.get("favorites", [])),
   day: null,
   position: null,
@@ -77,24 +70,6 @@ function fixLink(url) {
   return m ? `https://www.windguru.cz/${m[1]}` : url;
 }
 
-// Code météo WMO (Open-Meteo) → icône et libellé.
-function weather(code, isDay = 1) {
-  if (code == null) return null;
-  const night = isDay === 0;
-  if (code === 0) return { icon: night ? "🌙" : "☀️", label: "Ciel dégagé" };
-  if (code === 1) return { icon: night ? "🌙" : "🌤️", label: "Plutôt ensoleillé" };
-  if (code === 2) return { icon: night ? "☁️" : "⛅", label: "Partiellement nuageux" };
-  if (code === 3) return { icon: "☁️", label: "Couvert" };
-  if (code === 45 || code === 48) return { icon: "🌫️", label: "Brouillard" };
-  if (code >= 51 && code <= 57) return { icon: "🌦️", label: "Bruine" };
-  if (code >= 61 && code <= 67) return { icon: "🌧️", label: code >= 65 ? "Forte pluie" : "Pluie" };
-  if (code >= 71 && code <= 77) return { icon: "🌨️", label: "Neige" };
-  if (code >= 80 && code <= 82) return { icon: "🌦️", label: "Averses" };
-  if (code === 85 || code === 86) return { icon: "🌨️", label: "Averses de neige" };
-  if (code >= 95) return { icon: "⛈️", label: "Orage" };
-  return null;
-}
-
 function stars(note) {
   if (note == null) return "";
   const full = Math.floor(note);
@@ -120,14 +95,87 @@ function dayLabel(dateStr, index) {
   return new Date(dateStr + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" });
 }
 
-function localDateStr(d = new Date()) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
-
 function showBanner(msg) {
   const b = $("#banner");
   b.hidden = !msg;
   b.textContent = msg || "";
+}
+
+// ---------- Profil : point de départ, trajets, aile, fiabilité ----------
+
+const homeName = () => state.settings.home?.name || "Paris";
+const isParisDefault = () => {
+  const h = state.settings.home;
+  return !h || (Math.abs(h.lat - 48.8566) < 0.05 && Math.abs(h.lng - 2.3522) < 0.05);
+};
+
+// Durée et distance de trajet : valeurs de l'Excel depuis Paris, sinon calcul routier OSRM (ou estimation).
+function travelFor(spot) {
+  if (isParisDefault() && spot.timeMin) return { min: spot.timeMin, km: spot.distKm, toll: spot.toll };
+  const t = state.travel?.[spot.id];
+  if (t) return t;
+  if (!hasCoords(spot) || !state.settings.home) return null;
+  const km = Math.round(haversineKm(state.settings.home, spot) * 1.3);
+  return { km, min: Math.round((km / 80) * 60), approx: true };
+}
+
+async function loadTravel() {
+  const h = state.settings.home;
+  if (!h || isParisDefault()) { state.travel = null; return; }
+  const spots = state.spots.filter(hasCoords);
+  const key = `${h.lat},${h.lng}|` + spots.map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
+  const cached = store.get("travel", null);
+  if (cached?.key === key) { state.travel = cached.data; return; }
+  try {
+    const coords = [h, ...spots].map((p) => `${p.lng},${p.lat}`).join(";");
+    const r = await fetch(`https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`);
+    const j = await r.json();
+    if (j.code !== "Ok") throw new Error(j.code);
+    const data = {};
+    spots.forEach((s, k) => {
+      const d = j.durations[0][k + 1], m = j.distances[0][k + 1];
+      if (d != null) data[s.id] = { min: Math.round(d / 60), km: Math.round(m / 1000) };
+    });
+    state.travel = data;
+    store.set("travel", { key, data });
+  } catch {
+    state.travel = null;
+  }
+}
+
+const sailText = (s) => (!s ? "" : s.note === "under" ? `${s.size}+` : s.note === "over" ? `${s.size}−` : `${s.size}`);
+const RELIA = {
+  good: { icon: "✅", label: "Fiable", help: "Les deux modèles météo sont d'accord." },
+  medium: { icon: "〰️", label: "Assez fiable", help: "Les deux modèles météo diffèrent un peu." },
+  low: { icon: "⚠️", label: "Incertain", help: "Les deux modèles météo ne sont pas d'accord : prévision à surveiller." },
+};
+
+function bestSessions(n = 3) {
+  if (!state.forecast) return [];
+  const today = localDateStr(), nowHour = new Date().getHours();
+  const days = availableDays().filter((d) => d >= today);
+  const rel = { good: 10, medium: 0, low: -15 };
+  const all = [];
+  for (const spot of state.spots) {
+    for (const d of days) {
+      const sum = daySummary(spot, d);
+      if (LEVELS[sum.level].rank < 2 || sum.good < 2) continue;
+      if (d === today && !sum.hours.some((h) => h.hour >= nowHour && LEVELS[h.level].rank >= 2)) continue;
+      const t = travelFor(spot);
+      const score = LEVELS[sum.level].rank * 100 + sum.good * 5 + (rel[sum.reliability] ?? 0)
+        + (spot.rating ?? 2.5) * 2 + (state.favorites.has(spot.id) ? 8 : 0) - (t?.min ?? 180) / 30;
+      all.push({ spot, d, sum, score });
+    }
+  }
+  all.sort((a, b) => b.score - a.score);
+  const seen = new Set(), out = [];
+  for (const x of all) {
+    if (seen.has(x.spot.id)) continue;
+    seen.add(x.spot.id);
+    out.push(x);
+    if (out.length === n) break;
+  }
+  return out;
 }
 
 // ---------- Données ----------
@@ -155,11 +203,8 @@ async function loadSpots() {
 }
 
 function forecastKey() {
-  return "v3|" + state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
+  return "v4|" + state.spots.filter(hasCoords).map((s) => `${s.id}:${s.lat},${s.lng}`).join("|");
 }
-
-const hasCoords = (s) => typeof s.lat === "number" && typeof s.lng === "number";
-const asArray = (x) => (Array.isArray(x) ? x : [x]);
 
 async function loadForecast(force = false) {
   const key = forecastKey();
@@ -170,45 +215,10 @@ async function loadForecast(force = false) {
     state.fetchedAt = cached.fetchedAt;
   }
   if (fresh && !force) return;
-
-  const spots = state.spots.filter(hasCoords);
-  if (!spots.length) return;
-  const lat = spots.map((s) => s.lat).join(","), lng = spots.map((s) => s.lng).join(",");
-  const common = `latitude=${lat}&longitude=${lng}&timezone=Europe%2FParis&forecast_days=7`;
+  if (!state.spots.some(hasCoords)) return;
   $("#refreshBtn").classList.add("spin");
   try {
-    const [wind, marine] = await Promise.all([
-      fetch(`https://api.open-meteo.com/v1/forecast?${common}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,temperature_2m,weather_code,is_day&daily=sunrise,sunset,weather_code,temperature_2m_min,temperature_2m_max&wind_speed_unit=kn`).then((r) => {
-        if (!r.ok) throw new Error("vent " + r.status);
-        return r.json();
-      }),
-      fetch(`https://marine-api.open-meteo.com/v1/marine?${common}&hourly=sea_level_height_msl,wave_height,wave_period,sea_surface_temperature`)
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
-    ]);
-    const windArr = asArray(wind), marineArr = marine ? asArray(marine) : [];
-    const data = {};
-    spots.forEach((s, i) => {
-      const w = windArr[i], m = marineArr[i];
-      if (!w) return;
-      data[s.id] = {
-        time: w.hourly.time,
-        speed: w.hourly.wind_speed_10m,
-        gust: w.hourly.wind_gusts_10m,
-        dir: w.hourly.wind_direction_10m,
-        temp: w.hourly.temperature_2m ?? [],
-        code: w.hourly.weather_code ?? [],
-        isDay: w.hourly.is_day ?? [],
-        msl: m?.hourly?.sea_level_height_msl ?? [],
-        wave: m?.hourly?.wave_height ?? [],
-        wavePeriod: m?.hourly?.wave_period ?? [],
-        sst: m?.hourly?.sea_surface_temperature ?? [],
-        days: w.daily.time.map((d, j) => ({
-          date: d, sunrise: w.daily.sunrise[j], sunset: w.daily.sunset[j],
-          code: w.daily.weather_code?.[j], tmin: w.daily.temperature_2m_min?.[j], tmax: w.daily.temperature_2m_max?.[j],
-        })),
-      };
-    });
+    const data = await Logic.fetchForecast(state.spots);
     state.forecast = data;
     state.fetchedAt = Date.now();
     store.set("forecast", { key, fetchedAt: state.fetchedAt, data });
@@ -222,120 +232,10 @@ async function loadForecast(force = false) {
   }
 }
 
-// ---------- Calcul des conditions ----------
+// ---------- Calcul des conditions (voir logic.js) ----------
 
-// Hauteur d'eau calée sur maree.info : échelle × niveau Open-Meteo (décalé dans le temps) + z0.
-function mslAt(f, x) {
-  const i = Math.floor(x), t = x - i;
-  const a = f.msl?.[i], b = f.msl?.[i + 1];
-  if (a == null) return null;
-  if (t === 0) return a;
-  return b == null ? null : a + (b - a) * t;
-}
-
-function tideHeightAt(spot, f, x) {
-  const v = mslAt(f, x - (spot.tideShift || 0) / 60);
-  return v == null ? null : (spot.tideScale ?? 1) * v + (spot.z0 || 0);
-}
-
-// Pleines et basses mers du jour (interpolation parabolique autour des extrêmes horaires).
-function tideExtremes(spot, f, date) {
-  const y = f.msl || [], out = [];
-  const shiftH = (spot.tideShift || 0) / 60;
-  for (let i = 1; i < y.length - 1; i++) {
-    const a = y[i - 1], b = y[i], c = y[i + 1];
-    if (a == null || b == null || c == null) continue;
-    const pm = b >= a && b > c;
-    if (!pm && !(b <= a && b < c)) continue;
-    const den = a - 2 * b + c;
-    const off = den ? 0.5 * (a - c) / den : 0;
-    const when = new Date(new Date(f.time[i]).getTime() + (off + shiftH) * 3600000);
-    if (localDateStr(when) !== date) continue;
-    const h = (spot.tideScale ?? 1) * (b - 0.25 * (a - c) * off) + (spot.z0 || 0);
-    const coef = pm && spot.tideUnit ? Math.round(100 * (h - (spot.z0 || 0)) / spot.tideUnit) : null;
-    out.push({ pm, when, h, coef });
-  }
-  return out;
-}
-
-function tideClass(spot, height) {
-  const t = spot.tide || {};
-  const kinds = ["top", "ok", "warn", "ko"];
-  if (height == null || !kinds.some((k) => t[k]?.length)) return "none";
-  for (const k of kinds) {
-    if ((t[k] || []).some(([a, b]) => height >= a && height <= b)) return k;
-  }
-  return "warn";
-}
-
-function evalHour(spot, f, i) {
-  const speed = f.speed[i] == null ? null : Math.round(f.speed[i]);
-  const gust = f.gust[i] == null ? null : Math.round(f.gust[i]);
-  const dir = f.dir[i];
-  const th = tideHeightAt(spot, f, i);
-  const tideH = th == null ? null : Math.round(th * 10) / 10;
-  const tide = tideClass(spot, tideH);
-  if (speed == null || dir == null) return { level: "none", tide, tideH };
-  const sector = Math.round((dir % 360) / 22.5) % 16;
-  const dirLevel = DIR_SCORE[spot.dirs?.[sector] ?? 0];
-  const { windMin, windMax } = state.settings;
-  let level, reason = "";
-  if (speed < windMin) { level = "nowind"; reason = "Pas assez de vent"; }
-  else if (dirLevel === "ko") { level = "ko"; reason = `Orientation ${DIR_LABELS[sector]} impossible`; }
-  else if (speed > windMax) { level = "ko"; reason = "Trop de vent"; }
-  else if (tide === "ko") { level = "ko"; reason = "Marée défavorable"; }
-  else {
-    level = dirLevel;
-    if (tide === "warn" && LEVELS[level].rank > 1) { level = "warn"; reason = "Marée à surveiller"; }
-    if (gust > windMax && LEVELS[level].rank > 1) { level = "warn"; reason = "Rafales fortes"; }
-  }
-  return { level, reason, speed, gust, dir, sector, dirLevel, tide, tideH };
-}
-
-function hoursOfDay(f, date) {
-  const out = [];
-  f.time.forEach((t, i) => { if (t.startsWith(date)) out.push({ i, hour: +t.slice(11, 13) }); });
-  return out;
-}
-
-function daySummary(spot, date) {
-  const f = state.forecast?.[spot.id];
-  if (!f) return { level: "none", hours: [], good: 0 };
-  const day = f.days.find((d) => d.date === date);
-  const sunrise = day ? +day.sunrise.slice(11, 13) : 7;
-  const sunset = day ? +day.sunset.slice(11, 13) : 20;
-  const hours = hoursOfDay(f, date)
-    .filter(({ hour }) => hour >= sunrise && hour <= sunset)
-    .map(({ i, hour }) => ({ hour, ...evalHour(spot, f, i) }));
-  if (!hours.length) return { level: "none", hours, good: 0 };
-
-  let best = hours[0];
-  for (const h of hours) if (LEVELS[h.level].rank > LEVELS[best.level].rank) best = h;
-  const good = hours.filter((h) => LEVELS[h.level].rank >= 2).length;
-
-  // Plus longue fenêtre consécutive au meilleur niveau atteint (au moins "Moyen").
-  let window = null;
-  const minRank = Math.max(1, Math.min(2, LEVELS[best.level].rank));
-  let start = null;
-  hours.forEach((h, idx) => {
-    const okH = LEVELS[h.level].rank >= minRank;
-    if (okH && start === null) start = idx;
-    if ((!okH || idx === hours.length - 1) && start !== null) {
-      const end = okH ? idx : idx - 1;
-      if (!window || end - start > window[1] - window[0]) window = [start, end];
-      start = null;
-    }
-  });
-  const speeds = hours.map((h) => h.speed).filter((v) => v != null);
-  const maxSpeed = speeds.length ? Math.max(...speeds) : 0;
-  const minSpeed = speeds.length ? Math.min(...speeds) : 0;
-  let level = best.level;
-  if (LEVELS[level].rank === 0) level = hours.some((h) => h.level === "ko") ? "ko" : "nowind";
-  return {
-    level, hours, good, maxSpeed, minSpeed,
-    window: window && LEVELS[best.level].rank >= 1 ? `${hours[window[0]].hour}h–${hours[window[1]].hour + 1}h` : null,
-  };
-}
+const evalHour = (spot, f, i) => Logic.evalHour(spot, f, i, state.settings);
+const daySummary = (spot, date) => Logic.daySummary(spot, state.forecast?.[spot.id], date, state.settings);
 
 // ---------- Rendu : jours ----------
 
@@ -386,7 +286,7 @@ function filteredSpots(favOnly) {
   const cmp = {
     best: (a, b) => LEVELS[b.sum.level].rank - LEVELS[a.sum.level].rank || b.sum.good - a.sum.good || (b.spot.rating ?? 0) - (a.spot.rating ?? 0) || byName(a, b),
     near: (a, b) => (a.dist ?? 1e9) - (b.dist ?? 1e9),
-    paris: (a, b) => (a.spot.timeMin ?? 1e9) - (b.spot.timeMin ?? 1e9),
+    paris: (a, b) => (travelFor(a.spot)?.min ?? 1e9) - (travelFor(b.spot)?.min ?? 1e9),
     rating: (a, b) => (b.spot.rating ?? 0) - (a.spot.rating ?? 0) || byName(a, b),
     name: byName,
   }[sort];
@@ -402,13 +302,17 @@ function stripHtml(hours) {
 
 function spotCard({ spot, sum, dist }) {
   const fav = state.favorites.has(spot.id);
-  const info = [spot.region, stars(spot.rating), dist != null ? `${Math.round(dist)} km` : spot.timeMin ? `${fmtDuration(spot.timeMin)} de Paris` : ""]
+  const t = travelFor(spot);
+  const info = [spot.region, stars(spot.rating), dist != null ? `${Math.round(dist)} km` : t ? `${fmtDuration(t.min)} de ${homeName()}` : ""]
     .filter(Boolean).join(" · ");
   const dayInfo = state.forecast?.[spot.id]?.days.find((d) => d.date === state.day);
   const wx = weather(dayInfo?.code);
   const wxHtml = wx ? `<span class="wx" title="${wx.label}">${wx.icon} ${Math.round(dayInfo.tmin)}°/${Math.round(dayInfo.tmax)}°</span>` : "";
+  const good = LEVELS[sum.level].rank >= 1;
+  const sailHtml = good && sum.sails?.length ? `<span title="Aile conseillée">🪁 ${sum.sails.join("/")} m²</span>` : "";
+  const reliaHtml = good && sum.reliability === "low" ? `<span class="relia-low" title="${RELIA.low.help}">⚠️ incertain</span>` : "";
   const details = sum.level === "none" ? "" :
-    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span title="Vent moyen en journée">💨 min ${Math.round(sum.minSpeed)} · max ${Math.round(sum.maxSpeed)} nds</span>${wxHtml}`;
+    `${sum.window ? `<span>⏱ ${sum.window}</span>` : ""}<span title="Vent moyen en journée">💨 min ${Math.round(sum.minSpeed)} · max ${Math.round(sum.maxSpeed)} nds</span>${sailHtml}${wxHtml}${reliaHtml}`;
   return `<a class="spot lvl-${sum.level}" href="#/spot/${encodeURIComponent(spot.id)}">
     <div class="spot-head">
       <h2>${esc(spot.name)}</h2>
@@ -418,6 +322,30 @@ function spotCard({ spot, sum, dist }) {
     <div class="summary"><span class="badge ${sum.level}">${LEVELS[sum.level].label}</span>${details}</div>
     ${stripHtml(sum.hours)}
   </a>`;
+}
+
+function shortDay(d) {
+  const today = localDateStr(), tomorrow = localDateStr(new Date(Date.now() + 86400000));
+  if (d === today) return "Aujourd'hui";
+  if (d === tomorrow) return "Demain";
+  const s = new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric" });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function bestSessionsHtml() {
+  const best = bestSessions(3);
+  if (!best.length) return "";
+  return `<div class="card best"><h3>🏆 Meilleurs créneaux de la semaine</h3>
+    ${best.map(({ spot, d, sum }) => {
+      const info = state.forecast[spot.id].days.find((x) => x.date === d);
+      const wx = weather(info?.code);
+      const t = travelFor(spot);
+      return `<a class="best-item" href="#/spot/${encodeURIComponent(spot.id)}/${d}">
+        <div><span class="badge ${sum.level}">${LEVELS[sum.level].label}</span> <b>${shortDay(d)}</b> · ${esc(spot.name)} · ${sum.window || ""}</div>
+        <small>💨 ${sum.winMin}–${sum.winMax} nds${sum.sails?.length ? ` · 🪁 ${sum.sails.join("/")} m²` : ""}${wx ? ` · ${wx.icon} ${Math.round(info.tmax)}°` : ""}${t ? ` · 🚗 ${fmtDuration(t.min)}` : ""}${sum.reliability ? ` · ${RELIA[sum.reliability].icon}` : ""}</small>
+      </a>`;
+    }).join("")}
+  </div>`;
 }
 
 function renderList(favOnly = false) {
@@ -432,7 +360,7 @@ function renderList(favOnly = false) {
           ${regions.map(([c, n]) => `<option value="${esc(c)}" ${c === f.region ? "selected" : ""}>${esc(n)}</option>`).join("")}
         </select>
         <select id="sort">
-          ${[["best", "Conditions"], ["near", "Plus proches (GPS)"], ["paris", "Proches de Paris"], ["rating", "Note"], ["name", "Nom"]]
+          ${[["best", "Conditions"], ["near", "Plus proches (GPS)"], ["paris", `Proches de ${homeName()}`], ["rating", "Note"], ["name", "Nom"]]
             .map(([v, l]) => `<option value="${v}" ${v === f.sort ? "selected" : ""}>${l}</option>`).join("")}
         </select>
       </div>
@@ -443,6 +371,7 @@ function renderList(favOnly = false) {
     </div>
     <div class="count">${list.length} spot${list.length > 1 ? "s" : ""}${state.forecast ? "" : " · prévisions en cours de chargement…"}</div>
     ${gh.loggedIn && !favOnly ? `<a class="btn secondary add-spot" href="#/new">➕ Ajouter un spot</a>` : ""}
+    ${favOnly ? "" : bestSessionsHtml()}
     ${list.length ? list.map(spotCard).join("") : `<div class="empty">${favOnly ? "Aucun favori. Touche ☆ sur un spot pour l'ajouter." : "Aucun spot ne correspond."}</div>`}
     <div class="legend">
       <span><i style="background:var(--top)"></i>Top</span><span><i style="background:var(--ok)"></i>Bon</span>
@@ -498,7 +427,17 @@ const LEVEL_COLORS = { top: "#19c37d", ok: "#7ed957", warn: "#ffb020", ko: "#ef4
 
 function renderMap() {
   view.classList.add("map-mode");
-  view.innerHTML = `<div id="map"></div>`;
+  const mf = state.mapFilters || (state.mapFilters = { navigable: false, fav: false });
+  view.innerHTML = `<div id="map"></div>
+    <div class="map-filters">
+      <button class="chip ${mf.navigable ? "on" : ""}" data-mf="navigable">✅ Navigables</button>
+      <button class="chip ${mf.fav ? "on" : ""}" data-mf="fav">★ Favoris</button>
+    </div>`;
+  view.querySelectorAll("[data-mf]").forEach((b) => b.addEventListener("click", () => {
+    mf[b.dataset.mf] = !mf[b.dataset.mf];
+    state.mapView = { center: state.map.getCenter(), zoom: state.map.getZoom() };
+    render();
+  }));
   const map = L.map("map", { zoomControl: true });
   state.map = map;
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -507,19 +446,62 @@ function renderMap() {
   const pts = [];
   for (const spot of state.spots.filter(hasCoords)) {
     const sum = daySummary(spot, state.day);
-    const m = L.circleMarker([spot.lat, spot.lng], {
-      radius: 10, color: "#fff", weight: 2, fillColor: LEVEL_COLORS[sum.level], fillOpacity: 0.95,
-    }).addTo(map);
+    if (mf.navigable && LEVELS[sum.level].rank < 2) continue;
+    if (mf.fav && !state.favorites.has(spot.id)) continue;
+    // Flèche au meilleur moment de la journée (sinon vers 14h).
+    const pick = sum.hours.reduce((b, h) => (!b || LEVELS[h.level].rank > LEVELS[b.level].rank ? h : b), null)
+      ?? sum.hours.find((h) => h.hour === 14);
+    const color = LEVEL_COLORS[sum.level];
+    const html = pick?.dir != null
+      ? `<div class="wmark"><svg viewBox="0 0 24 24" style="transform:rotate(${pick.dir + 180}deg)"><path d="M12 2 L19 21 L12 16 L5 21 Z" fill="${color}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>${pick.speed}</span></div>`
+      : `<div class="wmark"><span class="dot" style="background:${color}"></span></div>`;
+    const m = L.marker([spot.lat, spot.lng], { icon: L.divIcon({ className: "", html, iconSize: [36, 36], iconAnchor: [18, 18] }) }).addTo(map);
     m.bindPopup(`<b>${esc(spot.name)}</b><br>${LEVELS[sum.level].label}${sum.window ? ` · ${sum.window}` : ""}
+      ${pick?.speed != null ? `<br>💨 ${pick.speed} nds ${DIR_LABELS[pick.sector]} à ${pick.hour}h` : ""}
       <br><a class="btn" href="#/spot/${encodeURIComponent(spot.id)}">Voir le spot</a>`);
     pts.push([spot.lat, spot.lng]);
   }
   const focus = state.mapFocus && state.spots.find((s) => s.id === state.mapFocus);
   if (focus && hasCoords(focus)) map.setView([focus.lat, focus.lng], 12);
+  else if (state.mapView) map.setView(state.mapView.center, state.mapView.zoom);
   else if (pts.length) map.fitBounds(pts, { padding: [30, 30] });
   else map.setView([46.6, 2.4], 5);
   state.mapFocus = null;
+  state.mapView = null;
   if (state.position) L.circleMarker([state.position.lat, state.position.lng], { radius: 7, color: "#2fa3ff", fillOpacity: 1 }).addTo(map);
+}
+
+// ---------- Rendu : semaine ----------
+
+function renderWeek() {
+  const today = localDateStr();
+  const days = availableDays().filter((d) => d >= today);
+  const wf = state.weekFilters || (state.weekFilters = { fav: false });
+  const rows = state.spots
+    .filter((s) => !wf.fav || state.favorites.has(s.id))
+    .map((spot) => {
+      const sums = days.map((d) => daySummary(spot, d));
+      return { spot, sums, total: sums.reduce((a, s) => a + (LEVELS[s.level].rank >= 2 ? s.good : 0), 0) };
+    })
+    .sort((a, b) => b.total - a.total || a.spot.name.localeCompare(b.spot.name, "fr"));
+  view.innerHTML = `
+    <div class="chips" style="margin-bottom:10px">
+      <button class="chip ${wf.fav ? "on" : ""}" id="weekFav">★ Favoris uniquement</button>
+    </div>
+    ${state.forecast ? `<div class="week-wrap"><table class="week">
+      <thead><tr><th>Spot</th>${days.map((d) => `<th>${shortDay(d).replace("Aujourd'hui", "Auj.")}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map(({ spot, sums }) => `<tr>
+        <th>${state.favorites.has(spot.id) ? "★ " : ""}${esc(spot.name)}</th>
+        ${sums.map((s, k) => `<td class="wcell ${s.level}"><a href="#/spot/${encodeURIComponent(spot.id)}/${days[k]}" title="${LEVELS[s.level].label}${s.window ? " " + s.window : ""}">${LEVELS[s.level].rank >= 2 ? s.good + "h" : LEVELS[s.level].rank === 1 ? "~" : ""}</a></td>`).join("")}
+      </tr>`).join("")}</tbody></table></div>
+      <p class="note">Nombre d'heures navigables (Bon ou Top) en journée. « ~ » = conditions moyennes. Touche une case pour ouvrir le spot ce jour-là.</p>`
+      : `<div class="empty">Prévisions en cours de chargement…</div>`}
+    <div class="legend">
+      <span><i style="background:var(--top)"></i>Top</span><span><i style="background:var(--ok)"></i>Bon</span>
+      <span><i style="background:var(--warn)"></i>Moyen</span><span><i style="background:var(--ko)"></i>Impossible</span>
+      <span><i style="background:var(--nowind)"></i>Pas assez de vent</span>
+    </div>`;
+  $("#weekFav").addEventListener("click", () => { wf.fav = !wf.fav; renderWeek(); });
 }
 
 // ---------- Rendu : détail ----------
@@ -594,7 +576,10 @@ function dayChart(spot, f, date, extremes) {
     svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#ffd23f" stroke-width=".8" stroke-dasharray="3 3"/>`;
   }
   const path = (key) => hrs.filter((p) => p.e[key] != null).map((p, k) => `${k ? "L" : "M"}${x(p.h).toFixed(1)},${y(p.e[key]).toFixed(1)}`).join("");
+  const alt = hrs.filter((p) => f.speed2?.[p.i] != null)
+    .map((p, k) => `${k ? "L" : "M"}${x(p.h).toFixed(1)},${y(Math.min(f.speed2[p.i], ymax)).toFixed(1)}`).join("");
   svg += `<path d="${path("gust")}" fill="none" stroke="#9db6cc" stroke-width="1.4" stroke-dasharray="4 3"/>
+    ${alt ? `<path d="${alt}" fill="none" stroke="#c38bff" stroke-width="1.4" stroke-dasharray="1.5 2.5"/>` : ""}
     <path d="${path("speed")}" fill="none" stroke="#fff" stroke-width="2.2"/>`;
   for (let h = H0; h <= H1; h += 2) {
     svg += `<text x="${x(h)}" y="${top + windH + 12}" text-anchor="middle" font-size="8" fill="#9db6cc">${h}h</text>`;
@@ -627,7 +612,43 @@ function dayChart(spot, f, date, extremes) {
   }
   return svg + `</svg>
     <div class="legend"><span><i style="background:#fff"></i>Vent moyen</span><span><i style="background:#9db6cc"></i>Rafales</span>
+    ${f.speed2?.length ? `<span><i style="background:#c38bff"></i>Autre modèle (ICON)</span>` : ""}
     <span><i style="background:#ffd23f"></i>Plage navigable</span>${tideH ? `<span><i style="background:#2fa3ff"></i>Hauteur d'eau</span>` : ""}</div>`;
+}
+
+// Relevés des balises OpenWindMap (Pioupiou…) proches du spot.
+let liveCache = null;
+async function liveStations() {
+  if (liveCache && Date.now() - liveCache.t < 5 * 60000) return liveCache.data;
+  const j = await (await fetch("https://api.openwindmap.org/v1/live/all")).json();
+  liveCache = { t: Date.now(), data: j.data || [] };
+  return liveCache.data;
+}
+
+async function renderLive(spot) {
+  const box = () => document.getElementById("live");
+  if (!box()) return;
+  try {
+    const all = await liveStations();
+    const near = all
+      .filter((s) => s.location?.latitude != null && s.measurements?.date && s.measurements.wind_speed_avg != null)
+      .map((s) => ({ s, d: haversineKm(spot, { lat: s.location.latitude, lng: s.location.longitude }), age: (Date.now() - new Date(s.measurements.date)) / 60000 }))
+      .filter((x) => x.d <= 40 && x.age <= 120)
+      .sort((a, b) => a.d - b.d)
+      .slice(0, 3);
+    if (!box()) return;
+    if (!near.length) { box().innerHTML = `<p class="note">Aucune balise active à moins de 40 km.</p>`; return; }
+    box().innerHTML = near.map(({ s, d, age }) => {
+      const m = s.measurements, avg = m.wind_speed_avg / 1.852, max = (m.wind_speed_max ?? m.wind_speed_avg) / 1.852;
+      const sector = m.wind_heading != null ? DIR_LABELS[Math.round((m.wind_heading % 360) / 22.5) % 16] : "";
+      return `<div class="live-item">
+        <div><b>${esc(s.meta?.name || "Balise " + s.id)}</b><small>${d.toFixed(1)} km · il y a ${Math.round(age)} min</small></div>
+        <div class="live-val">${m.wind_heading != null ? arrow(m.wind_heading) : ""} <b>${Math.round(avg)}</b><small> / ${Math.round(max)} nds</small> ${sector}</div>
+      </div>`;
+    }).join("") + `<p class="note">Balises OpenWindMap. La mesure peut différer du vent sur le spot (relief, altitude).</p>`;
+  } catch {
+    if (box()) box().innerHTML = `<p class="note">Relevés indisponibles (connexion ?).</p>`;
+  }
 }
 
 async function shareSpot(spot) {
@@ -646,6 +667,8 @@ function renderDetail(id) {
   const spot = state.spots.find((s) => s.id === id);
   if (!spot) { view.innerHTML = `<div class="empty">Spot introuvable.</div>`; return; }
   $("#title").textContent = spot.name;
+  const trip = travelFor(spot);
+  const webcam = spot.links?.webcam || spot.extraLinks?.find((l) => /webcam/i.test(`${l.title} ${l.url}`))?.url;
   const f = state.forecast?.[spot.id];
   const sum = daySummary(spot, state.day);
   const fav = state.favorites.has(spot.id);
@@ -666,7 +689,7 @@ function renderDetail(id) {
       const wxh = weather(f.code?.[i], f.isDay?.[i]);
       rows += `<tr class="${night ? "night" : ""}">
         <td>${hour}h${wxh || f.temp?.[i] != null ? `<br><small class="wx-small" title="${wxh?.label || ""}">${wxh?.icon || ""} ${f.temp?.[i] != null ? Math.round(f.temp[i]) + "°" : ""}</small>` : ""}</td>
-        <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small></td>
+        <td>${Math.round(h.speed)}<small> / ${Math.round(h.gust)}</small>${h.sail && LEVELS[h.level].rank >= 1 ? `<br><small class="sail" title="Aile conseillée">🪁 ${sailText(h.sail)}</small>` : ""}</td>
         <td><span class="cell ${h.dirLevel}">${arrow(h.dir)} ${DIR_LABELS[h.sector]}</span></td>
         <td><span class="cell ${h.tide}">${h.tideH != null && spot.links?.tide ? h.tideH.toFixed(1) + " m" : "—"}</span></td>
         <td>${wv != null ? wv.toFixed(1) + " m" : "—"}${f.wavePeriod?.[i] ? `<small> ${Math.round(f.wavePeriod[i])}s</small>` : ""}</td>
@@ -714,6 +737,8 @@ function renderDetail(id) {
         <div>
           <div class="meta">${esc(spot.region || "")} ${stars(spot.rating)}</div>
           <p><span class="badge ${sum.level}">${LEVELS[sum.level].label}</span> ${sum.window ? `⏱ ${sum.window}` : ""}</p>
+          ${LEVELS[sum.level].rank >= 1 && (sum.sails?.length || sum.reliability) ? `<p class="meta">${sum.sails?.length ? `🪁 Aile : ${sum.sails.join(" / ")} m²` : ""}
+            ${sum.reliability ? `<span title="${RELIA[sum.reliability].help}"> · ${RELIA[sum.reliability].icon} ${RELIA[sum.reliability].label}</span>` : ""}</p>` : ""}
           <div class="html">${sanitizeHtml(spot.shortDesc)}</div>
           <button class="fav fav-detail ${fav ? "on" : ""}" data-fav="${esc(spot.id)}">${fav ? "★ Favori" : "☆ Ajouter aux favoris"}</button>
         </div>
@@ -725,11 +750,13 @@ function renderDetail(id) {
       ${spot.links?.windguru ? `<a class="btn secondary" href="${esc(fixLink(spot.links.windguru))}" target="_blank" rel="noopener"><img src="icons/windguru.png" alt="" class="btn-logo">Windguru</a>` : ""}
       ${hasCoords(spot) ? `<button class="btn secondary" id="showOnMap">🗺️ Carte</button>` : ""}
       <button class="btn secondary" id="shareBtn">📤 Partager</button>
+      ${webcam ? `<a class="btn secondary" href="${esc(webcam)}" target="_blank" rel="noopener">📷 Webcam</a>` : ""}
       ${gh.loggedIn ? `<a class="btn secondary" href="#/edit/${encodeURIComponent(spot.id)}">✏️ Modifier</a>` : ""}
     </div>
 
     ${f ? `<div class="card"><h3>La journée</h3>${dayChart(spot, f, state.day, extremes)}</div>` : ""}
     ${sea}
+    ${hasCoords(spot) ? `<div class="card"><h3>📡 Vent mesuré maintenant</h3><div id="live"><p class="note">Recherche des balises proches…</p></div></div>` : ""}
 
     <div class="card">
       <h3>Prévisions heure par heure</h3>
@@ -743,9 +770,9 @@ function renderDetail(id) {
     <div class="card">
       <h3>Infos pratiques</h3>
       <div class="facts">
-        <div class="fact"><small>Depuis Paris</small><b>${spot.distKm ? spot.distKm + " km" : "—"}</b></div>
-        <div class="fact"><small>Temps de trajet</small><b>${fmtDuration(spot.timeMin)}</b></div>
-        <div class="fact"><small>Péage</small><b>${spot.toll != null ? spot.toll + " €" : "—"}</b></div>
+        <div class="fact"><small>Depuis ${esc(homeName())}</small><b>${trip?.km ? (trip.approx ? "≈ " : "") + trip.km + " km" : "—"}</b></div>
+        <div class="fact"><small>Temps de trajet</small><b>${trip ? (trip.approx ? "≈ " : "") + fmtDuration(trip.min) : "—"}</b></div>
+        <div class="fact"><small>Péage${isParisDefault() ? "" : " (depuis Paris)"}</small><b>${spot.toll != null ? spot.toll + " €" : "—"}</b></div>
         <div class="fact"><small>Foil</small><b>${spot.foil ? "Oui" : "—"}</b></div>
         <div class="fact"><small>Contrainte été</small><b>${spot.summerConstraint ? "Oui" : "Non"}</b></div>
         <div class="fact"><small>Coordonnées</small><b style="font-size:.8rem">${hasCoords(spot) ? `${spot.lat.toFixed(4)}, ${spot.lng.toFixed(4)}` : "—"}</b></div>
@@ -767,6 +794,7 @@ function renderDetail(id) {
   `;
   $("#showOnMap")?.addEventListener("click", () => { state.mapFocus = spot.id; location.hash = "#/map"; });
   $("#shareBtn").addEventListener("click", () => shareSpot(spot));
+  renderLive(spot);
 }
 
 // ---------- Rendu : réglages ----------
@@ -774,6 +802,21 @@ function renderDetail(id) {
 function renderSettings() {
   const s = state.settings;
   view.innerHTML = `
+    <div class="card settings">
+      <h3>👤 Mon profil</h3>
+      <label for="homeQ">Point de départ (pour les distances et temps de trajet)</label>
+      <div class="row">
+        <input id="homeQ" type="search" placeholder="Ville ou adresse" value="${esc(s.home?.name || "")}">
+        <button class="btn secondary small" id="homeSearch" style="flex:0 0 auto">🔍</button>
+      </div>
+      <button class="btn secondary" id="homeGps" style="margin-top:8px">📍 Utiliser ma position actuelle</button>
+      <p class="note" id="homeNote">Actuellement : <b>${esc(homeName())}</b>${isParisDefault() ? " (temps de trajet et péages de l'Excel)" : " (temps de trajet calculés par OSRM)"}.</p>
+      <div class="row">
+        <div><label for="weight">Mon poids (kg)</label><input id="weight" type="number" min="30" max="150" value="${s.weight ?? ""}"></div>
+        <div><label for="sails">Mes ailes (m²)</label><input id="sails" type="text" inputmode="decimal" value="${esc((s.sails || []).join(", "))}" placeholder="6, 9, 12"></div>
+      </div>
+      <p class="note">L'aile conseillée est estimée par la règle « surface ≈ 2,2 × poids / vent (nœuds) », puis arrondie à l'aile la plus proche dans ta liste. « 12+ » signifie que tu seras sous-toilé, « 6− » surtoilé.</p>
+    </div>
     <div class="card settings">
       <h3>Plage de vent navigable</h3>
       <div class="row">
@@ -785,27 +828,60 @@ function renderSettings() {
     <div class="card">
       <h3>Données</h3>
       <p class="note">${state.spots.length} spots · prévisions ${state.fetchedAt ? "du " + new Date(state.fetchedAt).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "non chargées"}.</p>
-      <p class="note">Vent : Open-Meteo. Marée, vagues et température de l'eau : Open-Meteo Marine, avec des hauteurs d'eau calées sur maree.info (estimation à confirmer).</p>
+      <p class="note">Vent et météo : Open-Meteo (modèle principal, comparé au modèle ICON pour la fiabilité). Marée, vagues et température de l'eau : Open-Meteo Marine, calées sur maree.info. Vent mesuré : balises OpenWindMap. Trajets : OSRM.</p>
       <button class="btn" id="forceRefresh">⟳ Recharger spots et prévisions</button>
     </div>
     <div class="card">
       <h3>Administration</h3>
-      <p class="note">${gh.loggedIn ? `Connecté en tant que <b>${esc(gh.user)}</b>.` : "Réservé à l'administrateur : ajouter, modifier ou supprimer des spots."}</p>
-      <a class="btn secondary" href="#/admin">${gh.loggedIn ? "⚙️ Gérer les spots" : "🔐 Se connecter"}</a>
+      <p class="note">${gh.loggedIn ? `Connecté en tant que <b>${esc(gh.user)}</b>.` : "Réservé à l'administrateur : ajouter, modifier ou supprimer des spots, gérer les alertes."}</p>
+      <a class="btn secondary" href="#/admin">${gh.loggedIn ? "⚙️ Gérer les spots et les alertes" : "🔐 Se connecter"}</a>
     </div>
     <div class="card">
       <h3>Installer l'app</h3>
       <p class="note">Sur Android (Chrome) : menu ⋮ puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».</p>
     </div>`;
-  const save = () => {
+  const persist = () => store.set("settings", state.settings);
+  const saveWind = () => {
     const min = Number($("#wmin").value), max = Number($("#wmax").value);
     if (Number.isFinite(min) && Number.isFinite(max) && min < max) {
-      state.settings = { windMin: min, windMax: max };
-      store.set("settings", state.settings);
+      state.settings = { ...state.settings, windMin: min, windMax: max };
+      persist();
     }
   };
-  $("#wmin").addEventListener("change", save);
-  $("#wmax").addEventListener("change", save);
+  $("#wmin").addEventListener("change", saveWind);
+  $("#wmax").addEventListener("change", saveWind);
+  $("#weight").addEventListener("change", (e) => {
+    const w = Number(e.target.value);
+    if (w > 0) { state.settings = { ...state.settings, weight: w }; persist(); }
+  });
+  $("#sails").addEventListener("change", (e) => {
+    const sails = e.target.value.split(/[;,\s]+/).map((x) => Number(x.replace(",", "."))).filter((x) => x > 0).sort((a, b) => a - b);
+    if (sails.length) { state.settings = { ...state.settings, sails }; persist(); e.target.value = sails.join(", "); }
+  });
+  const setHome = async (home) => {
+    state.settings = { ...state.settings, home };
+    persist();
+    $("#homeNote").textContent = "Calcul des temps de trajet…";
+    await loadTravel();
+    renderSettings();
+  };
+  const search = async () => {
+    const q = $("#homeQ").value.trim();
+    if (!q) return;
+    $("#homeNote").textContent = "Recherche…";
+    try {
+      const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=fr&countrycodes=fr,be,ch,lu&q=${encodeURIComponent(q)}`);
+      const [hit] = await r.json();
+      if (!hit) { $("#homeNote").textContent = "Lieu introuvable."; return; }
+      await setHome({ name: hit.name || q, lat: Number(hit.lat), lng: Number(hit.lon) });
+    } catch { $("#homeNote").textContent = "Recherche impossible (connexion ?)."; }
+  };
+  $("#homeSearch").addEventListener("click", search);
+  $("#homeQ").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
+  $("#homeGps").addEventListener("click", async () => {
+    await locate();
+    if (state.position) await setHome({ name: "ma position", ...state.position });
+  });
   $("#forceRefresh").addEventListener("click", async () => { await loadSpots(); await loadForecast(true); render(); });
 }
 
@@ -815,15 +891,17 @@ function render() {
   if (state.map) { state.map.remove(); state.map = null; }
   view.classList.remove("map-mode");
   const hash = location.hash || "#/";
-  const [, route, param] = hash.split("/");
-  const tab = route === "map" ? "map" : route === "favorites" ? "favorites" : ["settings", "admin", "edit", "new"].includes(route) ? "settings" : route === "spot" ? "" : "list";
+  const [, route, param, param2] = hash.split("/");
+  if (route === "spot" && /^\d{4}-\d\d-\d\d$/.test(param2 || "")) { state.day = param2; state.dayChosen = true; }
+  const tab = route === "map" ? "map" : route === "week" ? "week" : route === "favorites" ? "favorites" : ["settings", "admin", "edit", "new"].includes(route) ? "settings" : route === "spot" ? "" : "list";
   document.querySelectorAll(".tabbar a").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
   $("#backBtn").hidden = !["spot", "edit", "new", "admin"].includes(route);
   $("#title").textContent = "LaPoizWindApp";
-  $("#days").hidden = ["settings", "admin", "edit", "new"].includes(route);
+  $("#days").hidden = ["settings", "admin", "edit", "new", "week"].includes(route);
   renderDays();
 
   if (route === "map") renderMap();
+  else if (route === "week") renderWeek();
   else if (route === "favorites") renderList(true);
   else if (route === "settings") renderSettings();
   else if (route === "admin") renderAdmin();
@@ -849,6 +927,7 @@ async function init() {
   });
   await loadSpots();
   render();
+  await loadTravel();
   await loadForecast();
   render();
   if ("serviceWorker" in navigator) {

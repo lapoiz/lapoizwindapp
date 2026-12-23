@@ -1,0 +1,31 @@
+name: Alertes kite
+
+on:
+  schedule:
+    # Heures UTC : ~7h et ~18h à Paris (8h et 19h en été).
+    - cron: "0 6 * * *"
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+    inputs:
+      evening:
+        description: "Alerte des jours suivants (sinon : aujourd'hui)"
+        type: boolean
+        default: true
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Vérifier les conditions et notifier
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.evening }}" = "true" ]; then
+            node alerts/check.mjs --evening
+          else
+            node alerts/check.mjs
+          fi
